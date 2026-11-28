@@ -3,10 +3,103 @@
   "generatedAt": "2026-11-28",
   "summary": {
     "githubRepositories": 48,
-    "renderServices": 86,
-    "repoWithoutRenderService": 4,
-    "workspaces": 3
+    "renderServices": 89,
+    "repoWithoutRenderService": 1,
+    "workspaces": 3,
+    "verifiedQuotaFailures": 15
   },
+  "knownFailures": [
+    {
+      "name": "aurealis-omnia",
+      "url": "https://aurealis-omnia.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "aurealis-shopping-ai",
+      "url": "https://aurealis-shopping-ai.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "ionos-7-gauss-portal",
+      "url": "https://ionos-7-gauss-portal.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "neuroforge-2035",
+      "url": "https://neuroforge-2035.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "neuroforge-gaussa-2035",
+      "url": "https://neuroforge-gaussa-2035.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "aurealis-cyber-shield",
+      "url": "https://aurealis-cyber-shield.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "technologisierte-einheit",
+      "url": "https://technologisierte-einheit.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "lichtkrieger-dark-mirror-realms",
+      "url": "https://lichtkrieger-dark-mirror-realms.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "ultima-membership-api",
+      "url": "https://ultima-membership-api.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "astralis-omega",
+      "url": "https://astralis-omega.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "ultima-central-bt56",
+      "url": "https://ultima-central-bt56.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "galactic-ai-v3-app",
+      "url": "https://galactic-ai-v3-app.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "ionos-ki-v2-1oki",
+      "url": "https://ionos-ki-v2-1oki.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "quantum-mirror-wonderland-vibh",
+      "url": "https://quantum-mirror-wonderland-vibh.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "quantum-ki-ultra-pro-v2-9pvf",
+      "url": "https://quantum-ki-ultra-pro-v2-9pvf.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    }
+  ],
   "repos": [
     {
       "name": "Aktiv-Lyca",
@@ -89,8 +182,8 @@
       "private": false,
       "archived": false,
       "defaultBranch": "main",
-      "websiteStatus": "landing-page-added",
-      "note": "Landingpage committed; Render Static Site angelegt."
+      "websiteStatus": "service-created-deploy-blocked",
+      "note": "Landingpage erstellt; statischer Render-Service angelegt. Deployment durch ausgeschöpfte Pipeline-Minuten blockiert."
     },
     {
       "name": "Quantum.K",
@@ -269,8 +362,8 @@
       "private": false,
       "archived": false,
       "defaultBranch": "main",
-      "websiteStatus": "landing-page-added",
-      "note": "Local-first CLI-/Mobile-Relay. Nur Informationsseite, kein öffentliches Terminal-/Relay-Backend."
+      "websiteStatus": "service-created-deploy-blocked",
+      "note": "Informationsseite erstellt; statischer Render-Service in Workspace One angelegt. Deployment durch ausgeschöpfte Pipeline-Minuten blockiert. Kein öffentliches Terminal-/Relay-Backend."
     },
     {
       "name": "Bullrun.Apparel",
@@ -389,8 +482,8 @@
       "private": false,
       "archived": false,
       "defaultBranch": "main",
-      "websiteStatus": "landing-page-added-service-pending",
-      "note": "Landingpage committed; Render-Service-Erstellung durch 25-Service-Limit blockiert."
+      "websiteStatus": "service-created-deploy-blocked",
+      "note": "Landingpage erstellt; statischer Render-Service angelegt. Deployment durch ausgeschöpfte Pipeline-Minuten blockiert."
     },
     {
       "name": "Ate-Rea-Verm-chtnis",
@@ -473,8 +566,8 @@
       "private": false,
       "archived": false,
       "defaultBranch": "main",
-      "websiteStatus": "landing-page-added-service-pending",
-      "note": "Landingpage committed; Render-Service-Erstellung durch 25-Service-Limit blockiert."
+      "websiteStatus": "service-created-deploy-blocked",
+      "note": "Landingpage erstellt; statischer Render-Service angelegt. Deployment durch ausgeschöpfte Pipeline-Minuten blockiert."
     },
     {
       "name": "Kryptoaurora",
@@ -586,6 +679,45 @@
     }
   ],
   "services": [
+    {
+      "name": "codex-relay-project-site",
+      "id": "srv-dc5f1rkipgvc73c50uvg",
+      "type": "static_site",
+      "url": "https://codex-relay-project-site.onrender.com",
+      "repo": "gaussa72-boop/codex-relay",
+      "branch": "main",
+      "autoDeploy": "yes",
+      "suspended": "not_suspended",
+      "workspace": "Workspace One · Primary",
+      "workspaceId": "tea-d6cb21bnv86c73cvpel0",
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1rkipgvc73c50uvg"
+    },
+    {
+      "name": "aurealis-trading-site",
+      "id": "srv-dc5f1qm1egvs73bncmo0",
+      "type": "static_site",
+      "url": "https://aurealis-trading-site.onrender.com",
+      "repo": "gaussa72-boop/Aurealis-Trading",
+      "branch": "main",
+      "autoDeploy": "yes",
+      "suspended": "not_suspended",
+      "workspace": "Workspace One · Primary",
+      "workspaceId": "tea-d6cb21bnv86c73cvpel0",
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1qm1egvs73bncmo0"
+    },
+    {
+      "name": "ate-rea-project-site",
+      "id": "srv-dc5f1pui0phs73dhg9b0",
+      "type": "static_site",
+      "url": "https://ate-rea-project-site.onrender.com",
+      "repo": "gaussa72-boop/Ate-Rea-",
+      "branch": "main",
+      "autoDeploy": "yes",
+      "suspended": "not_suspended",
+      "workspace": "Workspace One · Primary",
+      "workspaceId": "tea-d6cb21bnv86c73cvpel0",
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1pui0phs73dhg9b0"
+    },
     {
       "name": "aurealis-network",
       "id": "srv-dc4fh47f3r2c73b7o5hg",
