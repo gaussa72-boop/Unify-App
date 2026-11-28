@@ -33,7 +33,7 @@ The authenticated `/assistant/` page is the first dashboard prototype for the pl
 
 Security model: least-privilege OAuth, per-device pairing, scoped permissions, approval for external communications, payments, deletion, account/security changes and publishing, immutable audit events, visible microphone status, and an emergency stop. Never store email passwords, API keys, or device credentials in Git.
 
-Project inventory: `data/project_registry.json` records the currently inventoried Render workspaces and GitHub repositories. It is an inventory snapshot only; it does not move or rename live projects.
+Project inventory: `data/project_registry.json` records the reconciled inventory of 3 Render workspaces, 89 Render services and 45 unique GitHub repositories (snapshot 2026-11-28). The cross-platform rollout evidence and release gates are documented in [`docs/ULTIMA_CROSS_PLATFORM_ROLLOUT_MATRIX.md`](docs/ULTIMA_CROSS_PLATFORM_ROLLOUT_MATRIX.md). These files are inventory snapshots only; they do not move or rename live projects.
 
 ## Deployment
 Render Blueprint uses `portal_server.py`, Python 3.11 and the free Frankfurt web-service plan. Auto-deploy is enabled for pushes to `main`.
