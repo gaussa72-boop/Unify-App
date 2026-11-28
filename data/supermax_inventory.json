@@ -6,7 +6,8 @@
     "renderServices": 89,
     "repoWithoutRenderService": 1,
     "workspaces": 3,
-    "verifiedQuotaFailures": 15
+    "verifiedQuotaFailures": 19,
+    "verifiedLatestSuccesses": 6
   },
   "knownFailures": [
     {
@@ -98,6 +99,30 @@
       "url": "https://quantum-ki-ultra-pro-v2-9pvf.onrender.com",
       "reason": "pipeline_minutes_exhausted",
       "detail": "Render-Ereignisprotokoll meldet ausgeschöpfte Build-Pipeline-Minuten; der Build wurde vor dem regulären Build-Prozess blockiert."
+    },
+    {
+      "name": "ate-rea-chronik-site",
+      "url": "https://ate-rea-chronik-site.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Erster Deploy wurde unmittelbar durch ausgeschöpfte Render-Build-Pipeline-Minuten blockiert."
+    },
+    {
+      "name": "ate-rea-project-site",
+      "url": "https://ate-rea-project-site.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Erster Deploy wurde unmittelbar durch ausgeschöpfte Render-Build-Pipeline-Minuten blockiert."
+    },
+    {
+      "name": "aurealis-trading-site",
+      "url": "https://aurealis-trading-site.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Erster Deploy wurde unmittelbar durch ausgeschöpfte Render-Build-Pipeline-Minuten blockiert."
+    },
+    {
+      "name": "codex-relay-project-site",
+      "url": "https://codex-relay-project-site.onrender.com",
+      "reason": "pipeline_minutes_exhausted",
+      "detail": "Erster Deploy wurde unmittelbar durch ausgeschöpfte Render-Build-Pipeline-Minuten blockiert."
     }
   ],
   "repos": [
@@ -690,7 +715,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1rkipgvc73c50uvg"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1rkipgvc73c50uvg",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aurealis-trading-site",
@@ -703,7 +731,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1qm1egvs73bncmo0"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1qm1egvs73bncmo0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "ate-rea-project-site",
@@ -716,7 +747,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1pui0phs73dhg9b0"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f1pui0phs73dhg9b0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aurealis-network",
@@ -872,7 +906,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dc26o1t9el5s739qccag"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dc26o1t9el5s739qccag",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aurealis-shopping-ai",
@@ -885,7 +922,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dc0s5l49v7es739ppvdg"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dc0s5l49v7es739ppvdg",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aurelis-investment",
@@ -911,7 +951,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbtqiat6e07s73atg3g0"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbtqiat6e07s73atg3g0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "quantum-mirror-dark-wonderland",
@@ -937,7 +980,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbtlplcipgvc73a5fieg"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbtlplcipgvc73a5fieg",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "neuroforge-gaussa-2035",
@@ -950,7 +996,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbtlooec6qcc739frjp0"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbtlooec6qcc739frjp0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "neuroforge-systems-2035",
@@ -976,7 +1025,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrq82e1egvs73btl760"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrq82e1egvs73btl760",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "technologisierte-einheit",
@@ -989,7 +1041,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrq5vtg1s2s73d8a16g"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrq5vtg1s2s73d8a16g",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "ate-rea-characterverse",
@@ -1054,7 +1109,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrnr48n74is739e8c70"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrnr48n74is739e8c70",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "lichtkrieger-cloud-gaming",
@@ -1080,7 +1138,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbrkqa1srm7s73ecg5pg"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbrkqa1srm7s73ecg5pg",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "astralis-omega",
@@ -1093,7 +1154,10 @@
       "suspended": "not_suspended",
       "workspace": "Workspace One · Primary",
       "workspaceId": "tea-d6cb21bnv86c73cvpel0",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrjfotg1s2s738m3rr0"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrjfotg1s2s738m3rr0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "novatube",
@@ -1444,7 +1508,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrfl5bbc2fs73cuim9g"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbrfl5bbc2fs73cuim9g",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "royal-palace",
@@ -1457,7 +1523,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnp5lrrjlhs739fme00"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnp5lrrjlhs739fme00",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "business-real-estate-membership",
@@ -1470,7 +1538,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnp1ijrjlhs739fca9g"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnp1ijrjlhs739fca9g",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "sneaker-store",
@@ -1483,7 +1553,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnosdjbc2fs73fo2750"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dbnosdjbc2fs73fo2750",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "webshop-parfum",
@@ -1496,7 +1568,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbnoschsrm7s73a1p5rg"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbnoschsrm7s73a1p5rg",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aktiv-lyca",
@@ -1509,7 +1583,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · Phenex",
       "workspaceId": "tea-dbnooqrl550s73fpt610",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbnosb0u01pc73dbft0g"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbnosb0u01pc73dbft0g",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "ate-rea-chronik-site",
@@ -1522,7 +1598,10 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · 30",
       "workspaceId": "tea-dbrofpkipgvc739nfeeg",
-      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f12ff3r2c73el14og"
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dc5f12ff3r2c73el14og",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "astralis-app-center",
@@ -1548,7 +1627,9 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · 30",
       "workspaceId": "tea-dbrofpkipgvc739nfeeg",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroronf3r2c7395193g"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroronf3r2c7395193g",
+      "lastDeployStatus": "succeeded",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "aktiv-lyca-standalone",
@@ -1652,7 +1733,10 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · 30",
       "workspaceId": "tea-dbrofpkipgvc739nfeeg",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroqtoae00c7388b8k0"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroqtoae00c7388b8k0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "quantum-singularity",
@@ -1782,7 +1866,10 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · 30",
       "workspaceId": "tea-dbrofpkipgvc739nfeeg",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbrolr0ae00c7387rjfg"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbrolr0ae00c7387rjfg",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     },
     {
       "name": "ultima-central-5zeh",
@@ -1834,7 +1921,10 @@
       "suspended": "not_suspended",
       "workspace": "Adriano workspace · 30",
       "workspaceId": "tea-dbrofpkipgvc739nfeeg",
-      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroj3jbc2fs73coc8u0"
+      "dashboardUrl": "https://dashboard.render.com/web/srv-dbroj3jbc2fs73coc8u0",
+      "lastDeployStatus": "failed",
+      "lastDeployReason": "pipeline_minutes_exhausted",
+      "lastDeployCheckedAt": "2026-11-28"
     }
   ]
 }
