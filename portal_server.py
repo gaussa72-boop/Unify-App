@@ -57,6 +57,14 @@ def home():
 </script></body>""", 1)
     return Response(html, mimetype="text/html")
 
+@app.get("/merge/")
+def merge_home():
+    return send_from_directory(ROOT / "merge", "index.html")
+
+@app.get("/merge/<path:filename>")
+def merge_assets(filename):
+    return send_from_directory(ROOT / "merge", filename)
+
 @app.get("/unify/")
 def unify_home():
     return send_from_directory(ROOT / "unify", "index.html")
