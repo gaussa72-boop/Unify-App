@@ -1,0 +1,30 @@
+name: Register project with ULTIMA UNITY
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send project registration
+        env:
+          REGISTRY_TOKEN: ${{ secrets.ULTIMA_REGISTRY_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          PROJECT_NAME: ${{ github.event.repository.name }}
+          PROJECT_URL: ${{ vars.ULTIMA_PROJECT_URL }}
+          PROJECT_CATEGORY: ${{ vars.ULTIMA_PROJECT_CATEGORY }}
+          PROJECT_DESCRIPTION: ${{ vars.ULTIMA_PROJECT_DESCRIPTION }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          test -n "$REGISTRY_TOKEN" || { echo "Missing ULTIMA_REGISTRY_TOKEN"; exit 1; }
+          payload=$(jq -n --arg name "$PROJECT_NAME" --arg repository "$REPOSITORY" --arg url "$PROJECT_URL" --arg category "$PROJECT_CATEGORY" --arg description "$PROJECT_DESCRIPTION" --arg branch "$DEFAULT_BRANCH" '{event_type:"project_registered",client_payload:{name:$name,repository:$repository,url:$url,category:$category,description:$description,default_branch:$branch}}')
+          curl --fail-with-body --silent --show-error \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $REGISTRY_TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/gaussa72-boop/Unify-App/dispatches \
+            -d "$payload"
