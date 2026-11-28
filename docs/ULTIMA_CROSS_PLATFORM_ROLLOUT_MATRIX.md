@@ -57,7 +57,7 @@ Neue Render-Services in diesem Abgleich:
 
 ## 4. Render-Pipeline- und Billing-Befund
 
-**Bestätigt:** Render hat für mehrere Services explizit das Ereignis `pipeline_minutes_exhausted` protokolliert. Das ist eine Build-Blockade vor einem normalen Build-Lauf; deshalb liefern die betroffenen fehlgeschlagenen Versuche keine aussagekräftigen Build-Logs.
+**Prüfumfang:** Der Ereignisfilter `pipeline_minutes_exhausted` wurde für alle 89 Services in allen drei verbundenen Render-Workspaces abgefragt (58 + 6 + 25). **Bestätigt:** Das Ereignis tritt in Workspace One und Workspace 30 bei mehreren Services auf; in Phenex wurde es bei keinem der sechs Services im 7-Tage-Fenster gefunden. Es handelt sich um eine Build-Blockade vor einem normalen Build-Lauf.
 
 - **Workspace One:** wiederholte Pipeline-Minuten-Fehler, unter anderem Quantum.AI, NeuroForge, Note-KI, NovaTube, Aurealis und IONOS-KI. Der jüngste hier verifizierte Fehler ist IONOS-KI am 28.11. um 16:13:49 UTC.
 - **Workspace 30:** gleichartige Fehler, darunter `ionos-ki-v2-1oki`, `quantum-ai-app`, `ai-quantumlight`, ULTIMA- und weitere Services. Auch hier ist ein Fehler für IONOS-KI v2 um 16:13:49 UTC bestätigt.
