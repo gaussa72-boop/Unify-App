@@ -41,6 +41,20 @@ def protect_matrix_api():
     if request.path.startswith("/api/update-matrix/") and not _authorized():
         return jsonify(error="update_matrix_auth_required"), 401
 
+@bp.get("/api/update-matrix/public-info")
+def public_info():
+    """Expose non-sensitive readiness metadata for the Update Matrix UI."""
+    agents = _agents()
+    return jsonify(
+        service="ULTIMA Update Matrix · Shortcut AI",
+        mode="proposal_first",
+        autonomous_deployment=False,
+        llm_configured=bool(os.getenv("UPDATE_MATRIX_LLM_API_URL") and os.getenv("UPDATE_MATRIX_LLM_API_KEY")),
+        agent_count=len(agents),
+        agents=[{"id":a["id"],"name":a["name"],"target":a["target"]} for a in agents if a.get("enabled") is True],
+        approval_required=True
+    )
+
 @bp.get("/api/update-matrix/status")
 def status():
     agents = _agents()
