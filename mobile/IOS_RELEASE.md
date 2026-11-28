@@ -4,12 +4,12 @@
 
 - Native Expo / React Native iOS home dashboard with ULTIMA dark/gold/cyan styling
 - Search and category filters across the inventory snapshot
-- Catalogue of 76 Render service entries and 44 unique GitHub repositories
+- Catalogue of 89 Render service entries and 45 unique GitHub repositories (inventory snapshot 2026-11-28)
 - Direct central shortcuts, embedded WebView service view, native back-to-hub navigation, refresh and external-open action
 - On-device favourites and recently opened projects persisted with AsyncStorage
 - Shop services remain separately categorized and do not share identity, checkout or AI integrations through this launcher
 
-The catalogue is generated from `data/project_registry.json` (inventory snapshot dated 2026-11-23). It contains service entries, including multiple deployments of some projects; it is not a live health check. Reconcile the inventory against current Render and GitHub before App Store metadata is finalized.
+The catalogue is generated from `data/project_registry.json` (inventory snapshot dated 2026-11-28). It contains registered service entries, including multiple deployments of some projects; it is not a live health check. See `docs/ULTIMA_CROSS_PLATFORM_ROLLOUT_MATRIX.md` for platform gates, pipeline-minute blockers and the current verification scope.
 
 ## Superadmin-only internal distribution
 
