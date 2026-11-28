@@ -39,7 +39,7 @@ Neue Render-Services in diesem Abgleich:
 | iOS | Expo/React-Native-Hub unter `mobile/` vorhanden | `mobile/IOS_RELEASE.md` dokumentiert: kein signiertes IPA und kein abgeschlossener EAS-Cloud-Build | Entwicklungsstand, kein bestätigter App-Store-Release |
 | Android | Gemeinsamer Expo/React-Native-Hub und Build-Profil im Projekt vorhanden | Kein installierbares APK in diesem Lauf nachgewiesen | Entwicklungsstand, kein bestätigter Play-Store-Release |
 | Desktop | Kein signierter Desktop-Installer oder verifizierter Desktop-Release in der Inventur nachgewiesen | Kein Desktop-Build geprüft | Nicht verifiziert |
-| APIs / Backend | Mehrere Flask-/Node-Services sind in Render registriert | Bei vielen Services ist kein Health-Check-Pfad konfiguriert; keine vollständige API-Vertragstest-Suite ausgeführt | Teilweise vorhanden, Betriebsbereitschaft nicht flächendeckend belegt |
+| APIs / Backend | Mehrere Flask-/Node-Services sind in Render registriert | Bei den geprüften Kernservices hat nur `ionos-ki-v2-1oki` einen konfigurierten `/health`-Pfad; die URL ließ sich über den verfügbaren HTTP-Prüfweg nicht abrufen. Für die meisten anderen geprüften Kernservices ist kein Health-Check-Pfad konfiguriert; keine vollständige API-Vertragstest-Suite ausgeführt | Teilweise vorhanden, Betriebsbereitschaft nicht flächendeckend belegt |
 
 ## 3. Projektmatrix
 
@@ -63,7 +63,9 @@ Neue Render-Services in diesem Abgleich:
 - **Workspace 30:** gleichartige Fehler, darunter `ionos-ki-v2-1oki`, `quantum-ai-app`, `ai-quantumlight`, ULTIMA- und weitere Services. Auch hier ist ein Fehler für IONOS-KI v2 um 16:13:49 UTC bestätigt.
 - **Workspace Phenex:** für die sechs dort gelisteten Services wurde im abgefragten 7-Tage-Ereignisfenster kein `pipeline_minutes_exhausted`-Ereignis gefunden.
 
-**Keine Wiederherstellung nachgewiesen:** Es wurde kein späterer erfolgreicher Deploy als Beleg für wieder verfügbare Pipeline-Minuten festgestellt. Der Render-Connector stellt in dieser Prüfung keinen direkten Kontostand-/Guthaben-Endpunkt bereit. Daher wurden **keine Deploy-Retries ausgelöst**. Insbesondere wurden keine kostenpflichtigen Pläne aktiviert, keine Secrets geändert und keine Services gestartet.
+**Direkte Logbestätigung:** Die Build-Logs von `IONOS-KI` (Workspace One) und `ionos-ki-v2-1oki` (Workspace 30) enthalten am 28.11. um 16:13:49 UTC die Meldung: „Build canceled: your workspace has run out of build pipeline minutes for the current billing period.“ Die Logs verweisen auf eine Plan-/Build-Spend-Limit-Erhöhung; es wurde ausdrücklich nichts davon vorgenommen.
+
+**Keine Wiederherstellung nachgewiesen:** Die neuesten Deploy-Listen für Quantum.AI und beide IONOS-KI-Dienste zeigen weiterhin `build_failed`; ein späterer erfolgreicher Deploy als Beleg für wieder verfügbare Pipeline-Minuten wurde nicht gefunden. Der Render-Connector stellt in dieser Prüfung keinen direkten Kontostand-/Guthaben-Endpunkt bereit. Daher wurden **keine Deploy-Retries ausgelöst**. Insbesondere wurden keine kostenpflichtigen Pläne aktiviert, keine Secrets geändert und keine Services gestartet.
 
 ## 5. Trennung der Projekte
 
