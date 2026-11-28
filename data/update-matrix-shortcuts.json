@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "title": "ULTIMA Update Matrix · Shortcut-Bibliothek",
+  "commands": [
+    {
+      "id": "full-maintenance",
+      "label": "Ganzheitliche Wartung",
+      "category": "Wartung",
+      "description": "Alle betroffenen Komponenten prüfen, Ursachen beheben, Tests und Statusbericht erstellen.",
+      "task": "Führe eine ganzheitliche Wartungsanalyse für das ausgewählte Ziel durch. Prüfe Repository, Branch, Service, Runtime, Abhängigkeiten, Datenbank, Secrets-Konfiguration (niemals Werte ausgeben), Logs, Healthchecks, Sicherheit, Backups, Monitoring, Responsive UX und Hauptfunktionen. Ermittle Root Causes statt Symptome. Erstelle einen isolierten, reviewbaren Änderungsvorschlag mit Tests, Risiken, Rollback und Verifikationsplan. Keine Ausführung und kein Deployment."
+    },
+    {
+      "id": "new-project",
+      "label": "Neues Projekt integrieren",
+      "category": "Onboarding",
+      "description": "Neues Repository registrieren, Service/Website prüfen und in passende Verwaltungszentren aufnehmen.",
+      "task": "Onboarde dieses neue Projekt nach den globalen GAUSS72/ULTIMA-Betriebsregeln. Erfasse Repository, Owner, Branch, Runtime, Build-/Startbefehle, Service, Domain, Datenbank, Abhängigkeiten und Integrationsgrenzen. Prüfe, ob eine Website/PWA benötigt wird. Registriere es in ULTIMA-Inventar, Supermax und Update Matrix, weise einen passenden isolierten Agenten zu und erstelle einen Integrationsplan für zuständige Verwaltungszentren. Beachte alle ausdrücklich ausgeschlossenen Projekte. Keine Secrets auslesen, keine produktive Änderung und kein Deployment."
+    },
+    {
+      "id": "repair-deploy",
+      "label": "Deployment-Fehler beheben",
+      "category": "Betrieb",
+      "description": "Build, Start, Environment, Logs, Healthcheck und Rollback systematisch prüfen.",
+      "task": "Analysiere den fehlgeschlagenen Deploy dieses Ziels anhand konkreter Logs und Ereignisse. Unterscheide Build-Quota-/Billing-Blockaden von Code-, Dependency-, Runtime-, Startcommand- und Environment-Fehlern. Erstelle nur für belegte Ursachen einen minimalen Patch, ergänze passende Tests und einen Rollback-Plan. Keine erfundenen Statusangaben, keine Secrets ausgeben, Deployment erst nach expliziter Freigabe."
+    },
+    {
+      "id": "security",
+      "label": "QuantumShield Sicherheitscheck",
+      "category": "Sicherheit",
+      "description": "Auth, Rollen, Sessions, CSRF, Rate Limits, Secrets, Dependencies und Audit prüfen.",
+      "task": "Führe einen defensiven QuantumShield-Sicherheitscheck durch: Authentifizierung, MFA/Step-up, RBAC/least privilege, Session-/Cookie-Flags, CSRF, Replay-Schutz, Rate Limits, Input-/Output-Validierung, CORS/CSP, sichere Uploads, Secret-Handling, Dependency-/SAST-/Secret-Scanning, Audit-Logs, Backups und Incident-/Rollback-Verfahren. Keine offensiven Tests gegen fremde Systeme, keine Secrets ausgeben und keine Zugangssperren verändern. Liefere priorisierte Findings und reviewbare Patches."
+    },
+    {
+      "id": "pwa",
+      "label": "Website & PWA standardisieren",
+      "category": "Website",
+      "description": "Responsive Website und installierbare App prüfen oder vorbereiten.",
+      "task": "Prüfe die Website auf Mobile-/Desktop-Responsiveness, Barrierefreiheit, Performance, Metadaten, PWA-Manifest, passende Icons, Service Worker, Offline-Fallback und Installationshinweise für iOS/iPadOS. Erhalte das individuelle Design und die Hauptfunktion. Ergänze einen ULTIMA Unify-Einstieg nur soweit laut globalen Regeln zulässig. Erstelle einen reviewbaren Patch und Testplan; keine Veröffentlichung."
+    },
+    {
+      "id": "ai-preserve",
+      "label": "KI-Persönlichkeit erhalten",
+      "category": "KI",
+      "description": "Gemeinsame Funktionen integrieren, ohne Name, Charakter oder Systemprompt zu überschreiben.",
+      "task": "Plane die Integration der angeforderten gemeinsamen KI-Funktion als optionale, versionierte Schnittstelle. Bewahre Name, Persönlichkeit, Systemprompt, Charakter, Design, Wissenskontext, Fachfunktion und Sicherheitsregeln des Zielagenten. Keine Persona-Übernahme oder Überschreibung. Prüfe Kompatibilität, Datenminimierung, Berechtigungen und Regressionstests."
+    },
+    {
+      "id": "backup-monitor",
+      "label": "Backup & Monitoring",
+      "category": "Betrieb",
+      "description": "Backup-/Restore-Verfahren, Healthchecks, Alerts und Betriebsübersicht prüfen.",
+      "task": "Prüfe Backup- und Restore-Konzept, Datenbankmigrationen, Healthchecks, Fehlerlogs, Metriken, Alerts, Verfügbarkeit und Recovery-Ziele. Erstelle einen umsetzbaren, zielbezogenen Vorschlag samt Test für Restore/Healthcheck und dokumentierten Grenzen. Keine produktiven Daten exportieren oder löschen."
+    },
+    {
+      "id": "feature-rollout",
+      "label": "Update auf ausgewählte Projekte verteilen",
+      "category": "Updates",
+      "description": "Kompatibilität prüfen und pro Repository getrennte Vorschläge erstellen.",
+      "task": "Bereite dieses Feature als versioniertes Update für die ausdrücklich ausgewählten Zielprojekte vor. Prüfe für jedes Ziel separat Kompatibilität, API-Verträge, Datenmigration, Dependencies, Sicherheitsrisiken und Rückwärtskompatibilität. Erstelle getrennte Patches/PR-Vorschläge, Testmatrizen und Rollback-Pläne. Keine globale Massenänderung, kein Überschreiben individueller Funktionen und kein Live-Rollout ohne explizite Freigabe."
+    },
+    {
+      "id": "mini-game",
+      "label": "Thematisches Mini-Game",
+      "category": "Erweiterung",
+      "description": "Website-Unterseite und gemeinsame Game-Bibliothek vorbereiten.",
+      "task": "Prüfe die Möglichkeit eines thematisch passenden Mini-Games als eigene Unterseite. Erhalte das Kerndesign und die Hauptfunktion der Website. Prüfe Datenschutz, Performance, Touch-Steuerung und Barrierefreiheit. Registriere kompatible Game-/Engine-Bausteine in der gemeinsamen Bibliothek nur nach Zielprüfung. Keine fremden Assets oder urheberrechtlich geschützten Inhalte ungeprüft übernehmen."
+    },
+    {
+      "id": "design",
+      "label": "Design & Kernfunktion verbessern",
+      "category": "UX",
+      "description": "Individuelles Erscheinungsbild erhalten und Hauptfunktion stärker hervorheben.",
+      "task": "Analysiere die bestehende Oberfläche und Produktfunktion. Verbessere Informationsarchitektur, Lesbarkeit, responsives Layout, Bedienbarkeit, Ladezeiten und Barrierefreiheit. Bewahre individuelle Farbwelt, Typografie, Animationen, Markenidentität und Zielgruppenansprache. Keine erzwungene Einheitsoberfläche. Erstelle Vorher-/Nachher-Beschreibung, Patchvorschlag und Tests."
+    }
+  ],
+  "governance": {
+    "prepareAutomatically": true,
+    "runTestsWhenSafe": true,
+    "executeGeneratedCode": false,
+    "deployAutomatically": false,
+    "explicitApprovalRequired": [
+      "Produktivänderungen",
+      "Deployments",
+      "Datenmigrationen",
+      "Löschen",
+      "Zahlungen",
+      "Preise",
+      "Wallets",
+      "Mining-Auszahlungen",
+      "Rollen/Berechtigungen",
+      "kostenpflichtige Ressourcen",
+      "externe Veröffentlichungen"
+    ],
+    "exclusions": [
+      "Rothshild",
+      "Lyca",
+      "Lyca Parfum",
+      "BullRun Apparel",
+      "Sneaker"
+    ],
+    "unchanged": [
+      "Autokrypt"
+    ],
+    "rules": [
+      "Root Causes beheben",
+      "Individuelle Designs und Hauptfunktionen erhalten",
+      "KI-Persönlichkeiten und Systemprompts bewahren",
+      "Secrets niemals in Git, Prompts oder Logs",
+      "Jede Änderung mit Commit, Tests, Risiken und Rollback dokumentieren",
+      "Nie Live/Fertig ohne erfolgreichen Deploy und Funktionsprüfung behaupten"
+    ]
+  }
+}
