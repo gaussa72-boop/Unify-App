@@ -1,0 +1,29 @@
+name: ULTIMA UNITY project registry
+on:
+  repository_dispatch:
+    types: [project_registered]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  register:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate and register project
+        run: python scripts/register_project.py
+      - name: Commit registry update
+        run: |
+          git config user.name "ultima-unity-registry[bot]"
+          git config user.email "ultima-unity-registry[bot]@users.noreply.github.com"
+          git add data/future_projects.json
+          if git diff --cached --quiet; then
+            echo "No registry changes"
+            exit 0
+          fi
+          git commit -m "chore(registry): register future project"
+          git push
