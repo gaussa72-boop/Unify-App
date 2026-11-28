@@ -74,3 +74,12 @@ Jede Update-Matrix-Runde muss ausweisen: geprüfte Repositories/Services, ausges
 - Bei Backend-only-, API-, SDK-, Bibliotheks- oder Infrastruktur-Repositories keine künstliche Browser-App erzeugen. Stattdessen die tatsächlich zugehörige Weboberfläche ermitteln und nur diese mit Installationsfunktion versehen.
 - PWA nur als fertig melden, wenn Manifest, Icon-Ressourcen, Button, Start-URL, HTTPS-Auslieferung und Installation in den relevanten Browsern geprüft wurden. iOS Add-to-Home-Screen und Desktop-Browserinstallation getrennt testen.
 - Diese Regel gilt automatisch für neue eigene Websites und Webservices und wird in ULTIMA-Projektinventar und Rollout-Matrix dokumentiert.
+
+
+## Shortcut AI und zentrale Befehlsbibliothek (verbindlich)
+- Die eigenständige ULTIMA Update Matrix unter /update-matrix/ ist die zentrale Shortcut-Oberfläche für wiederkehrende Wartungs-, Onboarding-, Deployment-Reparatur-, Sicherheits-, PWA-, KI-Persona-, Backup-, Design-, Mini-Game- und Rollout-Aufträge.
+- Jeder Shortcut übernimmt diese globale Betriebsregeldatei als Pflichtkontext. Die Bibliothek ist versioniert unter data/update-matrix-shortcuts.json; neue Befehle werden dort ergänzt und mit Beschreibung, Zielbereich und Prüfpflicht dokumentiert.
+- Neue eigene Repositories werden nach Bestätigung der Eigentümerschaft und Projektzugehörigkeit im zentralen Inventar registriert; passende Agentenprofile und Integrationspläne werden zugeordnet. Neue Websites/Webservices werden den zuständigen Verwaltungszentren und Supermax gemeldet. Die festgelegten Ausnahmen bleiben ausgeschlossen.
+- Die KI erstellt zielbezogene, getrennte Änderungsvorschläge. Kein globaler Massenrollout, keine ungeprüfte Codeausführung und kein automatisches Produktionsdeployment. Tests dürfen in isolierter Umgebung vorbereitet/ausgeführt werden; produktive Änderungen und Deployment erfordern ausdrückliche Freigabe.
+- Der Shortcut-Copilot darf niemals behaupten, dass KI/API, Repository-Verknüpfung, Service, Deployment oder Integration aktiv sei, wenn die jeweilige Konfiguration und Funktion nicht technisch verifiziert wurde.
+- Superadmin-Token und Modell-API-Zugangsdaten werden ausschließlich als geschützte Server-Environment-Variablen konfiguriert: ULTIMA_UPDATE_MATRIX_TOKEN, UPDATE_MATRIX_LLM_API_URL, UPDATE_MATRIX_LLM_API_KEY und optional UPDATE_MATRIX_LLM_MODEL. Keine dieser Variablen darf in Git, Frontend, Browser-Speicher oder Logs erscheinen.
