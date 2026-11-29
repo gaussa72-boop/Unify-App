@@ -78,3 +78,41 @@ Die Shops und `rothshild-order` bleiben eigenständige Systeme. Diese Matrix nim
 3. Für alle Web-APIs Health-Endpunkte und minimale Vertragstests ergänzen, bevor die Plattformmatrix auf „betriebsbereit“ gesetzt wird.
 4. EAS-Projekt-ID, Apple-Signierung, Android-APK und physische Geräteprüfungen separat abschließen.
 5. Die Matrix erst nach Review in `main` übernehmen. Der hier vorbereitete Branch löst keinen Render-Deploy aus.
+
+## 7. Tagescheck 29.11.2026 – Render-Pipeline und Repository-Abgleich
+
+**Zeitpunkt des Abgleichs:** 29.11.2026, rund 18:00 Uhr (Europe/Berlin).  
+**Inventur erneut bestätigt:** 3 eindeutige Render-Workspaces, 89 Services (58 + 6 + 25) und 45 eindeutige GitHub-Repositories über die zwei aktiven Profile. Gegenüber dem Register vom 28.11. wurde kein neues eigenes Repository gefunden; die 45 Repository-Namen stimmen mit dem bisherigen Register überein. Daher war keine neue Repository-Zeile erforderlich.
+
+**Pipeline-Prüfung:** Der Ereignistyp `pipeline_minutes_exhausted` wurde für alle 89 Services abgefragt. Wiederholte Ereignisse bestehen in Workspace One und Workspace 30 fort. Für die sechs Services in Phenex wurde im abgefragten 7-Tage-Fenster kein entsprechendes Ereignis gefunden.
+
+**Aktuelle fehlgeschlagene Deployments:** Die folgenden neuesten Deployments stehen auf `build_failed`; die genannten Commits sind die jeweils aus Render gelesenen Deploy-Commits:
+
+| Service | Workspace | Neuester Commit | Status |
+|---|---|---|---|
+| Quantum.AI. | Workspace One | `9af6dd4` | `build_failed` |
+| IONOS-KI | Workspace One | `23623d5` | `build_failed` |
+| Note-KI | Workspace One | `6756b83` | `build_failed` |
+| NeuroForge | Workspace One | `bbebfbd` | `build_failed` |
+| NovaTube | Workspace One | `8318f8f` | `build_failed` |
+| Galactic AI | Workspace One | `e7ba7f4` | `build_failed` |
+| Quantumlight | Workspace One | `c6119d3` | `build_failed` |
+| Aurealis Omnia | Workspace One | `67c5c99` | `build_failed` |
+| IONOS-KI v2 | Workspace 30 | `23623d5` | `build_failed` |
+| Quantum AI app | Workspace 30 | `9af6dd4` | `build_failed` |
+| ULTIMA App Center | Workspace 30 | `4b2c1e7` | `build_failed` |
+| ULTIMA Central API | Workspace 30 | `4b2c1e7` | `build_failed` |
+| ULTIMA Central static sites (2) | Workspace 30 | `4b2c1e7` | `build_failed` |
+| Ate-Rea Library | Workspace 30 | `f11e234` | `build_failed` |
+
+Render-Ereignisse für mehrere Services in Workspace 30 enthalten am 29.11. um etwa 17:02 UTC erneut `pipeline_minutes_exhausted`. Die neuesten Deploy-Listen für die betroffenen ULTIMA- und Ate-Rea-Services zeigen dazu passende fehlgeschlagene Deployments. Damit ist die Blockade weiterhin aktiv; eine Wiederherstellung der Pipeline-Minuten ist nicht nachgewiesen.
+
+**Logbeleg:** Die verfügbaren Build-Logs der Services `IONOS-KI` in Workspace One und `ionos-ki-v2-1oki` in Workspace 30 enthalten weiterhin die eindeutige Meldung, dass das Workspace-Kontingent für Build-Pipeline-Minuten im aktuellen Abrechnungszeitraum ausgeschöpft ist. Die Logs verweisen auf eine Erhöhung des Build-Spend-Limits bzw. des Plans. Es wurde keine Änderung daran vorgenommen.
+
+**Retry-Entscheidung:** Kein Retry wurde ausgelöst. Es gibt keinen nachgewiesenen Wiederherstellungsbeleg und die neuesten Deployments bleiben fehlgeschlagen. Damit ist die vom Nutzer vorgegebene Retry-Bedingung nicht erfüllt. Es wurden keine kostenpflichtigen Pläne aktiviert, keine Secrets geändert, keine Daten gelöscht und keine Services gestartet.
+
+**Health-Checks:** Die verfügbaren HTTP-Prüfversuche auf die konfigurierten `/health`-URLs waren über den verwendeten Prüfweg nicht erreichbar. Die tatsächlichen HTTP-Statuscodes sind daher nicht bestätigt. Render-Konfigurationen zeigen weiterhin, dass nur ein Teil der Webservices Health-Check-Pfade hinterlegt hat.
+
+**Nächste Schritte:** Pipeline-Minuten im Render-Dashboard für Workspace One und Workspace 30 sichtbar prüfen. Erst nach bestätigter Wiederherstellung für jeden betroffenen Service und Commit höchstens einen Retry auslösen. Danach Deploy-Status und Health-Endpunkte erneut verifizieren.
+
+**Projekttrennung:** Shops, `Aurealis-Shopping-AI` und `rothshild-order` bleiben als separate Commerce-/Shop-Projekte außerhalb des gemeinsamen KI-Verbunds. Diese Bestandsaufnahme stellt keine gemeinsame Identität, Datenbank oder Checkout-Integration her.
