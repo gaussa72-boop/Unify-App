@@ -1,103 +1,271 @@
 {
+  "ariandomimate-blip/aktiv-lyca": {
+    "url": "https://lyca-webshop-production.up.railway.app/",
+    "service": "lyca-webshop",
+    "status": "SUCCESS"
+  },
   "ariandomimate-blip/drop-shipping": {
     "url": "https://drop-shipping-production.up.railway.app/",
-    "service": "drop-shipping"
+    "service": "drop-shipping",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum.ki.ultra.pro.v2": {
     "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/",
-    "service": "Quantum KI Ultra Pro V2"
+    "service": "Quantum KI Ultra Pro V2",
+    "status": "SUCCESS",
+    "railway_deployments": [
+      {
+        "name": "Quantum KI Ultra Pro V2",
+        "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/"
+      },
+      {
+        "name": "Aurealis Infinity",
+        "url": "https://aurealis-infinity-production.up.railway.app/"
+      }
+    ]
   },
   "gaussa72-boop/quantum.ai.": {
     "url": "https://quantum-ai-production-e93088cc.up.railway.app/",
-    "service": "Quantum AI"
+    "service": "Quantum AI",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum-ki-cat.chat.": {
     "url": "https://quantum-ki-cat-chat-production.up.railway.app/",
-    "service": "Quantum KI Cat Chat"
+    "service": "Quantum KI Cat Chat",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/ai-quantumlight": {
     "url": "https://ai-quantumlight-production.up.railway.app/",
-    "service": "AI Quantumlight"
+    "service": "AI Quantumlight",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantenformel": {
     "url": "https://quantenformel-production.up.railway.app/",
-    "service": "Quantenformel"
+    "service": "Quantenformel",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum_singularity": {
     "url": "https://quantum-singularity-production.up.railway.app/",
-    "service": "Quantum Singularity"
+    "service": "Quantum Singularity",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/ionos-ki": {
     "url": "https://ionos-ki-production.up.railway.app/",
-    "service": "IONOS KI"
+    "service": "IONOS KI",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/galactic-ai-v3": {
     "url": "https://galactic-ai-v3-production.up.railway.app/",
-    "service": "Galactic AI V3"
+    "service": "Galactic AI V3",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum.mirror.wonderland": {
     "url": "https://quantum-mirror-wonderland-production.up.railway.app/",
-    "service": "Quantum Mirror Wonderland"
+    "service": "Quantum Mirror Wonderland",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/ate-rea-characterverse": {
     "url": "https://ate-rea-characterverse-production.up.railway.app/",
-    "service": "Ate Rea Characterverse"
+    "service": "Ate Rea Characterverse",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/ate-rea-verm-chtnis": {
     "url": "https://ate-rea-vermachtnis-production.up.railway.app/",
-    "service": "Ate Rea Vermächtnis"
+    "service": "Ate Rea Vermächtnis",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/note-ki": {
     "url": "https://note-ki-production.up.railway.app/",
-    "service": "Note KI"
+    "service": "Note KI",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum-mirror-dark-wonderland": {
     "url": "https://quantum-mirror-dark-mirror-production.up.railway.app/",
-    "service": "Quantum Mirror Dark Mirror"
+    "service": "Quantum Mirror Dark Mirror",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/neuroforge": {
     "url": "https://neuroforge-systems-production.up.railway.app/",
-    "service": "Neuroforge Systems"
+    "service": "Neuroforge Systems",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/lichtkrieger": {
     "url": "https://lichtkrieger-production.up.railway.app/",
-    "service": "Lichtkrieger"
+    "service": "Lichtkrieger",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/omega.aurealis": {
     "url": "https://omega-aurealis-production.up.railway.app/",
-    "service": "Omega Aurealis"
+    "service": "Omega Aurealis",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/novatube": {
     "url": "https://novatube-production.up.railway.app/",
-    "service": "NovaTube"
+    "service": "NovaTube",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/aurelis-creative-ai-studio": {
     "url": "https://aurealis-creative-ai-studio-production.up.railway.app/",
-    "service": "Aurealis Creative AI Studio"
+    "service": "Aurealis Creative AI Studio",
+    "status": "SUCCESS"
   },
   "ariandomimate-blip/autokrypt-b-rse": {
     "url": "https://autokrypt-borse-production.up.railway.app/",
-    "service": "Autokrypt Börse"
+    "service": "Autokrypt Börse",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/aurealis-shopping-ai": {
     "url": "https://aurealis-shopping-ai-production.up.railway.app/",
-    "service": "Aurealis Shopping AI"
+    "service": "Aurealis Shopping AI",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/aurealis-creative-ai": {
     "url": "https://aurealis-omnia-production.up.railway.app/",
-    "service": "Aurealis Omnia"
+    "service": "Aurealis Omnia",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/ultra_ki_merge": {
     "url": "https://aurealis-omnia-alliance-dashboard-production.up.railway.app/",
-    "service": "Aurealis Omnia Alliance Dashboard"
+    "service": "Aurealis Omnia Alliance Dashboard",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/rea.signature": {
     "url": "https://rea-signature-store-production.up.railway.app/",
-    "service": "Rea Signature Store"
+    "service": "Rea Signature Store",
+    "status": "SUCCESS"
+  },
+  "ariandomimate-blip/ate-rea-verm-chtnis-chronik": {
+    "url": "https://lyrical-assassin-production.up.railway.app/",
+    "service": "Lyrical Assassin",
+    "status": "SUCCESS"
+  },
+  "ariandomimate-blip/sneaker": {
+    "url": "https://sneaker-production-9548adce.up.railway.app/",
+    "service": "sneaker",
+    "status": "SUCCESS"
+  },
+  "ariandomimate-blip/rothshild-order": {
+    "url": "https://rothshild-order-production.up.railway.app/",
+    "service": "rothshild-order",
+    "status": "WAITING_FOR_DATABASE",
+    "reason": "Die Website startet, aber Registrierungen, Login und datenbankgestützte Funktionen benötigen noch eine eigene PostgreSQL-Verbindung."
+  },
+  "gaussa72-boop/quantum.k": {
+    "url": "https://quantum-k-production.up.railway.app/",
+    "service": "Quantum K",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ultra-ki-v2": {
+    "url": "https://ultra-ki-v2-production.up.railway.app/",
+    "service": "ultra-ki-v2",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ultraki.ai": {
+    "url": "https://ultraki-ai-production.up.railway.app/",
+    "service": "UltraKI AI",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ionos-7": {
+    "url": "https://ionos-7-production.up.railway.app/",
+    "service": "IONOS 7",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ipad-app.ionos-7": {
+    "url": "https://ipad-app-ionos-7-production.up.railway.app/",
+    "service": "iPad App IONOS 7",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ionos-8": {
+    "url": "https://ionos-8-production.up.railway.app/",
+    "service": "IONOS 8",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/codex-relay": {
+    "url": "https://codex-relay-production-4d55517d.up.railway.app/",
+    "service": "codex-relay",
+    "status": "SUCCESS",
+    "reason": "Öffentliche Projektseite ist live; der eigentliche Relay bleibt lokal auf dem eigenen Computer."
+  },
+  "gaussa72-boop/bullrun.apparel": {
+    "url": "https://bullrun-apparel-production.up.railway.app/",
+    "service": "Bullrun Apparel",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/ki-game-mod": {
+    "url": "https://ki-game-mod-production.up.railway.app/",
+    "service": "KI Game Mod",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/quantenformel.qai": {
+    "url": "https://quantenformel-qai-production.up.railway.app/",
+    "service": "Quantenformel QAI",
+    "status": "SUCCESS"
   },
   "gaussa72-boop/quantum-shield": {
+    "url": "https://quantum-shield-production-401fe8a1.up.railway.app/",
+    "service": "Quantum Shield",
+    "status": "WAITING_FOR_DATABASE",
+    "reason": "Der Service benötigt noch eine geprüfte PostgreSQL-Verbindung; das Deployment ist derzeit nicht startfähig."
+  },
+  "gaussa72-boop/ate-rea-": {
+    "url": "https://ate-rea-production.up.railway.app/",
+    "service": "Ate Rea",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/the-lord": {
+    "url": "https://the-lord-production.up.railway.app/",
+    "service": "The Lord",
+    "status": "AI_KEY_REQUIRED",
+    "reason": "Die App läuft; KI-Provider sind noch nicht verbunden. Die lokale Datenbank liegt auf einem persistenten Railway-Volume."
+  },
+  "gaussa72-boop/aurealis-trading": {
+    "url": "https://aurealis-trading-production.up.railway.app/",
+    "service": "Aurealis Trading",
+    "status": "SUCCESS"
+  },
+  "gaussa72-boop/kryptoaurora": {
+    "url": "https://kryptoaurora-production.up.railway.app/",
+    "service": "Kryptoaurora",
+    "status": "SUCCESS",
+    "reason": "Statische Konzept-Demo; keine echten Käufe, Investments oder Ausschüttungen."
+  },
+  "gaussa72-boop/ultima-cloud": {
+    "url": "https://ultima-cloud-production.up.railway.app/",
+    "service": "ultima-cloud",
+    "status": "SETUP_REQUIRED",
+    "reason": "Adminzugang bleibt gesperrt, bis ADMIN_EMAIL und ADMIN_PASSWORD_HASH sicher eingerichtet sind."
+  },
+  "ariandomimate-blip/webshop.parfum": {
     "url": null,
-    "service": "ULTIMA Membership API",
-    "reason": "Benötigt geprüfte PostgreSQL-Verbindung und sichere ADMIN-Konfiguration."
+    "service": "Webshop Parfum",
+    "status": "RENDER_ONLY",
+    "reason": "Bleibt bewusst ausschließlich auf Render; kein Railway-Service angelegt."
+  },
+  "gaussa72-boop/unify-app": {
+    "url": null,
+    "service": "ULTIMA Central & Network Apps",
+    "status": "SUCCESS",
+    "railway_deployments": [
+      {
+        "name": "ULTIMA Central",
+        "url": "https://ultima-central-production.up.railway.app/"
+      },
+      {
+        "name": "Aurealis Network",
+        "url": "https://aurealis-network-production.up.railway.app/"
+      },
+      {
+        "name": "ULTIMA Sun Singularity",
+        "url": "https://ultima-sun-singularity-production.up.railway.app/"
+      },
+      {
+        "name": "Zenmachanik Rea",
+        "url": "https://zenmachanik-rea-production.up.railway.app/"
+      },
+      {
+        "name": "ULTIMA OS Workspace",
+        "url": "https://ultima-os-workspace-production.up.railway.app/"
+      }
+    ]
   }
 }
