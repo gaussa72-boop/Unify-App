@@ -20,50 +20,50 @@
 <div class="app-main"><header class="topbar"><span>ULTIMA CENTRAL / RAILWAY</span><a href="/workspace/">Bisheriges Projektportal ↗</a></header><main class="wrap">
 <section class="hero" id="start"><img src="/ultima-logo.svg" alt="ULTIMA Logo"><div><div class="eyebrow">Ein Ökosystem · Viele Möglichkeiten</div><h1>ULTIMA <span style="color:#e4c477">Central</span></h1><p>Die gemeinsame Schaltzentrale für <strong>KI-Systeme, Forschung, Webapps, Shops, Medien, Community und digitale Infrastruktur</strong>. ULTIMA bündelt deine Programme und Projekte in einer übersichtlichen Oberfläche – mit thematischen Unterpunkten, direkten Zugängen und einer zentralen Projektübersicht.</p></div></section>
 <section class="intro-grid"><article class="intro-card"><h3>KI & intelligente Systeme</h3><p>Aurealis, AIte, Quantum.AI, Quantum Shield und Neuroforge – deine KI- und Forschungsprojekte für Assistenz, Automatisierung, Sicherheit und neue Technologien.</p></article><article class="intro-card"><h3>Webapps & Plattformen</h3><p>ULTIMA, Unify, Community, Projektverwaltung, APIs und Telegram-Bots – als miteinander verknüpfte digitale Werkzeuge und Dienste.</p></article><article class="intro-card"><h3>Kreativität, Handel & Medien</h3><p>Ate Rea, Chroniken, Characterverse, Novatube sowie BullRun, Sneaker, Parfum, Lyca und Dropshipping – kreative Inhalte und eigenständige Webshops.</p></article></section>
-<div class="section-head"><div><h2>Deine Programme & Webapps</h2><p>Ein Projekteingang pro Anwendung; Unterpunkte öffnen die zugehörigen Funktionen.</p></div></div><div class="toolbar"><input id="search" class="search" placeholder="Projekte, KI oder Funktionen suchen …"><button class="filter active" data-filter="Alle">Alle</button><button class="filter" data-filter="KI & Forschung">KI</button><button class="filter" data-filter="Shops & Commerce">Shops</button><button class="filter" data-filter="Medien & Kreativ">Medien</button><button class="filter" data-filter="Community & Apps">Community</button><button class="filter" data-filter="Finanzen">Finanzen</button><button class="filter" data-filter="Infrastruktur">Infrastruktur</button></div>
+<div class="section-head"><div><h2>Deine Programme & Webapps</h2><p id="project-count">Projektinventar wird geladen …</p></div></div><div class="toolbar"><input id="search" class="search" placeholder="Projekte, KI oder Funktionen suchen …"><button class="filter active" data-filter="Alle">Alle</button><button class="filter" data-filter="KI & Forschung">KI</button><button class="filter" data-filter="Shops & Commerce">Shops</button><button class="filter" data-filter="Medien & Kreativ">Medien</button><button class="filter" data-filter="Community & Apps">Community</button><button class="filter" data-filter="Finanzen">Finanzen</button><button class="filter" data-filter="Infrastruktur">Infrastruktur</button></div>
 <div id="apps" class="app-grid"></div>
 <section class="viewer" id="viewer"><div class="viewer-head"><strong id="viewer-title">App-Ansicht</strong><button class="btn" onclick="closeViewer()">Schließen ×</button></div><iframe id="app-frame" title="ULTIMA integrierte App-Ansicht" loading="lazy"></iframe><div class="viewer-fallback" id="frame-fallback" hidden>Diese Anwendung erlaubt keine Einbettung in ein anderes Portal. <a id="fallback-link" class="btn gold" target="_blank" rel="noopener">In neuem Tab öffnen ↗</a></div></section>
 <section class="note"><strong>Hinweis zur Integration:</strong> Interne ULTIMA-Module können direkt innerhalb dieses Portals angezeigt werden. Eigenständige externe Webseiten werden hier zentral verlinkt; ob sie sich technisch in einem eingebetteten Fenster öffnen lassen, hängt von deren Sicherheitsrichtlinien (z. B. Frame-Schutz) ab. Die Originaldienste bleiben unverändert.</section>
 <div class="section-head" id="infra"><div><h2>Infrastruktur & Verwaltung</h2><p>Die Plattformen, auf denen deine Anwendungen laufen und entwickelt werden.</p></div></div><div class="intro-grid"><article class="intro-card"><h3>Railway</h3><p>Primäre Hosting-Plattform für neue Projekte und schrittweise Migration.</p><div class="actions"><a class="btn" href="https://railway.com/project/0f70f47f-88dd-433d-874c-41599a418132" target="_blank" rel="noopener">Railway öffnen ↗</a></div></article><article class="intro-card"><h3>Render & Fly.io</h3><p>Bestehende Dienste und Datenbanken bleiben bis zur geprüften Migration erhalten.</p><div class="actions"><a class="btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Render ↗</a><a class="btn" href="https://fly.io/dashboard" target="_blank" rel="noopener">Fly.io ↗</a></div></article><article class="intro-card"><h3>GitHub</h3><p>Quellcode, Versionsverwaltung und automatische Bereitstellung nach Freigabe und Prüfung.</p><div class="actions"><a class="btn" href="https://github.com/gaussa72-boop" target="_blank" rel="noopener">gaussa72-boop ↗</a><a class="btn" href="https://github.com/ariandomimate-blip" target="_blank" rel="noopener">ariandomimate-blip ↗</a></div></article></div>
 <footer>ULTIMA Central · Railway Edition · Projektübersicht ohne erfundene Live-Statuswerte. Bestehende Dienste und Daten bleiben auf ihren jeweiligen Plattformen, bis eine Migration verifiziert wurde.</footer></main></div>
 <script>
-const apps=[
-{name:"Aurealis",cat:"KI & Forschung",desc:"Zentrale KI-Plattform und intelligente Assistenzsysteme.",url:"https://aurealis-omnia.onrender.com/",path:"/ultima-ai/",kind:"extern"},
-{name:"AIte",cat:"KI & Forschung",desc:"KI-Technologien und wissenschaftliche Entwicklungen.",url:"https://github.com/gaussa72-boop/Quantenformel",path:null},
-{name:"Quantum.AI",cat:"KI & Forschung",desc:"Quanteninspirierte KI- und Forschungsplattform.",url:"https://quantum-ai-zeah.onrender.com/",path:null},
-{name:"Quantum Shield",cat:"KI & Forschung",desc:"Sicherheits- und Schutzkomponenten für digitale Plattformen.",url:"https://ultima-membership-api.onrender.com/portal",path:null},
-{name:"Neuroforge",cat:"KI & Forschung",desc:"Forschung und Entwicklung neuronaler KI-Systeme.",url:"https://neuroforge-2035.onrender.com/",path:null},
-{name:"Quantenformel & Wissenschaftsblog",cat:"KI & Forschung",desc:"Technologie-, Quanten- und Wissenschaftsbeiträge.",url:"https://quantenformel.onrender.com/",path:null},
-{name:"BullRun Apparel",cat:"Shops & Commerce",desc:"Bekleidungs-Shop mit Printful-/Shopify-Anbindung.",url:"https://bullrun-apparel.onrender.com/",path:null},
-{name:"Sneaker Webshop",cat:"Shops & Commerce",desc:"Eigenständiger Sneaker-Shop.",url:"https://sneaker.onrender.com/",path:null},
-{name:"Parfum Webshop",cat:"Shops & Commerce",desc:"Parfum-Katalog und Online-Shop.",url:"https://parfum-webshop.onrender.com/",path:null},
-{name:"Lyca Webshop",cat:"Shops & Commerce",desc:"Lyca-Angebote und Shop-Funktionen.",url:"https://lyca-webshop.onrender.app/",path:null},
-{name:"Dropshipping",cat:"Shops & Commerce",desc:"Dropshipping-Shop und Produktverwaltung.",url:"https://dropshift-store.onrender.com/",path:null},
-{name:"Ate Rea",cat:"Medien & Kreativ",desc:"Romanwelt, Lichtreich und kreative Veröffentlichungen.",url:"https://ate-rea-vermachtnis.onrender.com/",path:null},
-{name:"Ate Rea Chroniken",cat:"Medien & Kreativ",desc:"Chroniken, Geschichten und fortlaufende Blogbeiträge.",url:"https://ate-rea-vermachtnis.onrender.com/",path:null},
-{name:"Characterverse",cat:"Medien & Kreativ",desc:"KI-Charaktere und Character Creator.",url:"https://ate-rea-characterverse.onrender.com/creator.html",path:null},
-{name:"Novatube",cat:"Medien & Kreativ",desc:"Video- und Medienplattform.",url:"https://novatube-a10l.onrender.com/",path:null},
-{name:"Aurealis Creative AI",cat:"Medien & Kreativ",desc:"Kreativ- und Studioanwendungen.",url:"https://aurelis-creative-ai-studio.onrender.com/",path:null},
-{name:"ULTIMA Unify",cat:"Community & Apps",desc:"Zentrale App- und Community-Oberfläche.",url:"/unify/",path:"/unify/"},
-{name:"Community & Foren",cat:"Community & Apps",desc:"Mitglieder, Profile und Community-Funktionen.",url:"https://ultima-membership-api.onrender.com/portal",path:null},
-{name:"Lichtkrieger",cat:"Community & Apps",desc:"Fantasy- und Gaming-Projekt.",url:"https://lichtkrieger-dark-mirror-realms.onrender.com/",path:null},
-{name:"The Lord",cat:"Community & Apps",desc:"Eigenständiges Spielprojekt.",url:"https://github.com/gaussa72-boop/The-Lord",path:null},
-{name:"Aurealis Trading",cat:"Finanzen",desc:"Investment- und Trading-Projekt; keine Renditegarantie.",url:"https://aurelis-investment.onrender.com/",path:null},
-{name:"Krypto Aurora",cat:"Finanzen",desc:"Krypto-Projekt und Marktübersicht.",url:"https://github.com/gaussa72-boop/Kryptoaurora",path:null},
-{name:"Omega Aurealis",cat:"Finanzen",desc:"Aurealis-Omega-Projekt und Dienste.",url:"https://astralis-omega.onrender.com/",path:null},
-{name:"Autokrypt",cat:"Finanzen",desc:"Automatisierungs- und Krypto-Projekt.",url:"https://github.com/ariandomimate-blip/Autokrypt-B-rse",path:null},
-{name:"ULTIMA AI",cat:"Community & Apps",desc:"Assistenten-Prototyp und KI-Funktionen.",url:"/ultima-ai/",path:"/ultima-ai/"},
-{name:"Ideenbibliothek",cat:"Community & Apps",desc:"Ideen und Innovationsvorschläge.",url:"/ideas/",path:"/ideas/"},
-{name:"Update Matrix",cat:"Community & Apps",desc:"Zentrale Übersicht für geplante Projektupdates.",url:"/update-matrix/",path:"/update-matrix/"},
-{name:"Supermax Control Tower",cat:"Community & Apps",desc:"Kontroll- und Übersichtsmodul.",url:"/supermax/",path:"/supermax/"},
-{name:"Cosmican Lux Syndicate",cat:"Medien & Kreativ",desc:"Blog- und Community-Archiv.",url:"/cosmican/",path:"/cosmican/"},
-{name:"Aurealis Omnia",cat:"Finanzen",desc:"Mining-Verwaltungsoberfläche; Auszahlungen erst nach technischer Prüfung.",url:"https://aurealis-omnia.onrender.com/",path:null}
+const internalApps=[
+{name:"ULTIMA AI",cat:"KI & Forschung",desc:"Assistenten-Prototyp und KI-Funktionen.",url:"/ultima-ai/"},
+{name:"Ideenbibliothek",cat:"KI & Forschung",desc:"Ideen, Forschungsansätze und Innovationsvorschläge.",url:"/ideas/"},
+{name:"Update Matrix",cat:"Infrastruktur",desc:"Projektupdates und redaktionelle Koordination.",url:"/update-matrix/"},
+{name:"Supermax Control Tower",cat:"Infrastruktur",desc:"Zentrales Kontroll- und Übersichtsmodul.",url:"/supermax/"},
+{name:"ULTIMA Unify",cat:"Community & Apps",desc:"Zentrale App- und Community-Oberfläche.",url:"/unify/"},
+{name:"ULTIMA Unity Merge Hub",cat:"Community & Apps",desc:"Zusammengeführte Projektoberfläche.",url:"/merge/"},
+{name:"Cosmican Lux Syndicate",cat:"Medien & Kreativ",desc:"Blog- und Community-Archiv.",url:"/cosmican/"},
+{name:"Admin-Bereich",cat:"Infrastruktur",desc:"Administrationsoberfläche – Zugriff gemäß vorhandener Authentifizierung.",url:"/admin/"},
+{name:"AI Studios",cat:"KI & Forschung",desc:"KI-Studio- und Kreativmodule.",url:"/ai-studios/"}
 ];
-const grid=document.getElementById('apps'),search=document.getElementById('search');let active='Alle';
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){const q=search.value.toLowerCase();grid.innerHTML=apps.filter(a=>(active==='Alle'||a.cat===active)&&[a.name,a.cat,a.desc].join(' ').toLowerCase().includes(q)).map(a=>{const internal=a.url.startsWith('/');return '<article class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span><span class="pill">'+(internal?'Internes Modul':'Projektzugang')+'</span></div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc)+'</p><div class="actions">'+(internal?'<button class="btn primary" onclick="openApp(\''+safe(a.name)+'\',\''+safe(a.url)+'\')">Intern öffnen ↗</button>':'<a class="btn primary" href="'+safe(a.url)+'" target="_blank" rel="noopener noreferrer">Projekt öffnen ↗</a>')+'</div></article>'}).join('')}
+let apps=[...internalApps],active='Alle';
+const grid=document.getElementById('apps'),search=document.getElementById('search');
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=search.value.toLowerCase();
+ grid.innerHTML=apps.filter(a=>(active==='Alle'||a.cat===active)&&[a.name,a.cat,a.desc,a.repository||''].join(' ').toLowerCase().includes(q)).map(a=>{
+  const internal=!!a.url;
+  const links=(a.deployments||[]).map(d=>'<a class="btn" href="'+safe(d.url)+'" target="_blank" rel="noopener noreferrer">'+safe(d.name||'Deployment')+' ↗</a>').join('');
+  return '<article class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span><span class="pill">'+(internal?'Internes Modul':'Repository-Projekt')+'</span></div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc||('GitHub: '+(a.repository||'Projekt')))+(a.repository?'<br><small>Repository: '+safe(a.repository)+'</small>':'')+'</p><div class="actions">'+(internal?'<button class="btn primary" onclick="openApp(\''+safe(a.name)+'\',\''+safe(a.url)+'\')">Intern öffnen ↗</button>':links||'<span class="pill">Noch kein bestätigter Live-Link</span>')+'</div></article>'
+ }).join('')||'<p class="note">Keine passenden Projekte gefunden.</p>';
+}
 function toggleGroup(b){b.parentElement.classList.toggle('open')}
 function openApp(name,path){const v=document.getElementById('viewer'),f=document.getElementById('app-frame');document.getElementById('viewer-title').textContent=name;document.getElementById('frame-fallback').hidden=true;f.hidden=false;f.src=path;v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'start'})}
 function closeViewer(){document.getElementById('viewer').classList.remove('show');document.getElementById('app-frame').src='about:blank'}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;render()}));search.addEventListener('input',render);render();
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;render()}));
+search.addEventListener('input',render);
+async function loadRegistry(){
+ try{
+  const response=await fetch('/api/railway-project-registry',{cache:'no-store'});
+  if(!response.ok)throw new Error('registry unavailable');
+  const data=await response.json();
+  const projects=(data.projects||[]).map(p=>({name:p.name,cat:p.category,desc:'Projekt aus dem bestehenden GitHub-/Render-Inventar. Mehrere Deployments desselben Repositories werden unter einem Projekteingang zusammengefasst.',repository:p.repository,deployments:p.deployments}));
+  apps=[...internalApps,...projects];
+  document.querySelector('#project-count').textContent=String(data.unique_repositories||projects.length)+' eindeutige Repositories';
+  render();
+ }catch(e){document.querySelector('#project-count').textContent='Projektinventar derzeit nicht abrufbar';render()}
+}
+loadRegistry();
 </script></body></html>
