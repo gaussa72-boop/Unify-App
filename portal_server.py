@@ -213,6 +213,15 @@ def railway_project_registry():
             for deployment in candidates:
                 if deployment["url"] and deployment not in entry["render_deployments"]:
                     entry["render_deployments"].append(deployment)
+    # Include Railway-only repositories that do not yet have a Render counterpart.
+    for key, target in targets.items():
+        if key in excluded or key in grouped:
+            continue
+        grouped[key] = {
+            "repository": key,
+            "name": target.get("service") or key.split("/", 1)[-1],
+            "render_deployments": []
+        }
     def category(entry):
         value = (entry["name"] + " " + entry["repository"]).lower()
         if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping", "rea.signature"]):
