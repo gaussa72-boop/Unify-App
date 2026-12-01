@@ -192,7 +192,7 @@ def railway_project_registry():
         return jsonify({"projects": [], "source": "inventory unavailable"}), 503
     data = json.loads(source.read_text(encoding="utf-8"))
     targets = json.loads(target_source.read_text(encoding="utf-8")) if target_source.exists() else {}
-    excluded = {"ariandomimate-blip/webshop.parfum", "gaussa72-boop/unify-app"}
+    excluded = {"gaussa72-boop/unify-app"}
     grouped = {}
     for workspace in data.get("render", {}).get("distinct_workspaces", []):
         for item in workspace.get("projects", []):
