@@ -224,5 +224,11 @@
     "service": "ultima-cloud",
     "status": "SETUP_REQUIRED",
     "reason": "Adminzugang bleibt gesperrt, bis ADMIN_EMAIL und ADMIN_PASSWORD_HASH sicher eingerichtet sind."
+  },
+  "ariandomimate-blip/webshop.parfum": {
+    "url": null,
+    "service": "Webshop Parfum",
+    "status": "RENDER_ONLY",
+    "reason": "Bleibt bewusst ausschließlich auf Render; kein Railway-Service angelegt."
   }
 }
