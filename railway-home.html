@@ -10,12 +10,12 @@
 <aside class="sidebar"><div class="brand"><img src="/ultima-logo.svg" alt="ULTIMA Emblem">ULTIMA CENTRAL</div>
 <div class="nav-label">Start</div><a class="nav-link active" href="#start"><span class="nav-icon">⌂</span><span class="label">Startseite</span></a>
 <div class="nav-label">Programme & Unterpunkte</div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">✧</span><span class="label">KI & Forschung　⌄</span></button><div class="subnav"><a class="sub-link" href="#ki">Aurealis</a><a class="sub-link" href="#ki">AIte</a><a class="sub-link" href="#ki">Quantum.AI</a><a class="sub-link" href="#ki">Quantum Shield</a><a class="sub-link" href="#ki">Neuroforge</a><a class="sub-link" href="#ki">Quantenformel & Blog</a></div></div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">▣</span><span class="label">Shops & Commerce　⌄</span></button><div class="subnav"><a class="sub-link" href="#shops">BullRun Apparel</a><a class="sub-link" href="#shops">Sneaker</a><a class="sub-link" href="#shops">Parfum</a><a class="sub-link" href="#shops">Lyca</a><a class="sub-link" href="#shops">Dropshipping</a></div></div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◈</span><span class="label">Medien & Kreativ　⌄</span></button><div class="subnav"><a class="sub-link" href="#media">Ate Rea</a><a class="sub-link" href="#media">Chroniken</a><a class="sub-link" href="#media">Characterverse</a><a class="sub-link" href="#media">Novatube</a><a class="sub-link" href="#media">Aurealis Creative</a></div></div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◎</span><span class="label">Community & Apps　⌄</span></button><div class="subnav"><a class="sub-link" href="#community">Unify</a><a class="sub-link" href="#community">Community & Foren</a><a class="sub-link" href="#community">Lichtkrieger</a><a class="sub-link" href="#community">The Lord</a></div></div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◉</span><span class="label">Finanzen & Investments　⌄</span></button><div class="subnav"><a class="sub-link" href="#finance">Aurealis Trading</a><a class="sub-link" href="#finance">Krypto Aurora</a><a class="sub-link" href="#finance">Omega Aurealis</a><a class="sub-link" href="#finance">Autokrypt</a></div></div>
-<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">⌘</span><span class="label">Infrastruktur　⌄</span></button><div class="subnav"><a class="sub-link" href="#infra">Railway</a><a class="sub-link" href="#infra">Render</a><a class="sub-link" href="#infra">Fly.io</a><a class="sub-link" href="#infra">GitHub</a><a class="sub-link" href="#infra">Datenbanken & APIs</a><a class="sub-link" href="#infra">Telegram-Bots</a></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">✧</span><span class="label">KI & Forschung　⌄</span></button><div class="subnav" data-category="KI & Forschung"></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">▣</span><span class="label">Shops & Commerce　⌄</span></button><div class="subnav" data-category="Shops & Commerce"></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◈</span><span class="label">Medien & Kreativ　⌄</span></button><div class="subnav" data-category="Medien & Kreativ"></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◎</span><span class="label">Community & Apps　⌄</span></button><div class="subnav" data-category="Community & Apps"></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">◉</span><span class="label">Finanzen & Investments　⌄</span></button><div class="subnav" data-category="Finanzen"></div></div>
+<div class="group"><button class="nav-link" onclick="toggleGroup(this)"><span class="nav-icon">⌘</span><span class="label">Infrastruktur　⌄</span></button><div class="subnav" data-category="Infrastruktur"></div></div>
 <div class="sidebar-bottom">ULTIMA · Railway Edition<br>Ein zentraler Zugang zu deinem digitalen Ökosystem</div></aside>
 <div class="app-main"><header class="topbar"><span>ULTIMA CENTRAL / RAILWAY</span><a href="/workspace/">Bisheriges Projektportal ↗</a></header><main class="wrap">
 <section class="hero" id="start"><img src="/ultima-logo.svg" alt="ULTIMA Logo"><div><div class="eyebrow">Ein Ökosystem · Viele Möglichkeiten</div><h1>ULTIMA <span style="color:#e4c477">Central</span></h1><p>Die gemeinsame Schaltzentrale für <strong>KI-Systeme, Forschung, Webapps, Shops, Medien, Community und digitale Infrastruktur</strong>. ULTIMA bündelt deine Programme und Projekte in einer übersichtlichen Oberfläche – mit thematischen Unterpunkten, direkten Zugängen und einer zentralen Projektübersicht.</p></div></section>
@@ -29,41 +29,56 @@
 <script>
 const internalApps=[
 {name:"ULTIMA AI",cat:"KI & Forschung",desc:"Assistenten-Prototyp und KI-Funktionen.",url:"/ultima-ai/"},
-{name:"Ideenbibliothek",cat:"KI & Forschung",desc:"Ideen, Forschungsansätze und Innovationsvorschläge.",url:"/ideas/"},
+{name:"Ideenbibliothek",cat:"KI & Forschung",desc:"Ideen, Forschungsansätze und Innovation.",url:"/ideas/"},
 {name:"Update Matrix",cat:"Infrastruktur",desc:"Projektupdates und redaktionelle Koordination.",url:"/update-matrix/"},
 {name:"Supermax Control Tower",cat:"Infrastruktur",desc:"Zentrales Kontroll- und Übersichtsmodul.",url:"/supermax/"},
 {name:"ULTIMA Unify",cat:"Community & Apps",desc:"Zentrale App- und Community-Oberfläche.",url:"/unify/"},
 {name:"ULTIMA Unity Merge Hub",cat:"Community & Apps",desc:"Zusammengeführte Projektoberfläche.",url:"/merge/"},
 {name:"Cosmican Lux Syndicate",cat:"Medien & Kreativ",desc:"Blog- und Community-Archiv.",url:"/cosmican/"},
-{name:"Admin-Bereich",cat:"Infrastruktur",desc:"Administrationsoberfläche – Zugriff gemäß vorhandener Authentifizierung.",url:"/admin/"},
+{name:"Admin-Bereich",cat:"Infrastruktur",desc:"Administrationsoberfläche gemäß vorhandener Authentifizierung.",url:"/admin/"},
 {name:"AI Studios",cat:"KI & Forschung",desc:"KI-Studio- und Kreativmodule.",url:"/ai-studios/"}
 ];
-let apps=[...internalApps],active='Alle';
-const grid=document.getElementById('apps'),search=document.getElementById('search');
-function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let apps=internalApps.slice(),active="Alle";
+const grid=document.getElementById("apps"),search=document.getElementById("search");
+function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function slug(s){return String(s||"project").toLowerCase().replace(/[^a-z0-9]+/g,"-")}
+function populateSubmenus(){
+ document.querySelectorAll(".subnav[data-category]").forEach(nav=>{
+  const cat=nav.dataset.category;
+  nav.innerHTML=apps.filter(a=>a.cat===cat).map(a=>'<a class="sub-link" href="#app-'+slug(a.repository||a.name)+'">'+safe(a.name)+'</a>').join("")||'<span class="sub-link">Noch keine Einträge</span>';
+ });
+}
 function render(){
  const q=search.value.toLowerCase();
- grid.innerHTML=apps.filter(a=>(active==='Alle'||a.cat===active)&&[a.name,a.cat,a.desc,a.repository||''].join(' ').toLowerCase().includes(q)).map(a=>{
+ grid.innerHTML=apps.filter(a=>(active==="Alle"||a.cat===active)&&[a.name,a.cat,a.desc,a.repository||""].join(" ").toLowerCase().includes(q)).map(a=>{
   const internal=!!a.url;
-  const links=(a.deployments||[]).map(d=>'<a class="btn" href="'+safe(d.url)+'" target="_blank" rel="noopener noreferrer">'+safe(d.name||'Deployment')+' ↗</a>').join('');
-  return '<article class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span><span class="pill">'+(internal?'Internes Modul':'Repository-Projekt')+'</span></div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc||('GitHub: '+(a.repository||'Projekt')))+(a.repository?'<br><small>Repository: '+safe(a.repository)+'</small>':'')+'</p><div class="actions">'+(internal?'<button class="btn primary" onclick="openApp(\''+safe(a.name)+'\',\''+safe(a.url)+'\')">Intern öffnen ↗</button>':links||'<span class="pill">Noch kein bestätigter Live-Link</span>')+'</div></article>'
- }).join('')||'<p class="note">Keine passenden Projekte gefunden.</p>';
+  const links=(a.deployments||[]).map(d=>'<a class="btn" href="'+safe(d.url)+'" target="_blank" rel="noopener noreferrer">'+safe(d.name||"Deployment")+' ↗</a>').join("");
+  const embedded=internal?'<button class="btn primary" onclick="showViewer(\''+safe(a.name)+'\',\''+safe(a.url)+'\')">Intern öffnen ↗</button>':
+    (a.deployments||[]).map(d=>'<button class="btn primary" onclick="showViewer(\''+safe(a.name)+'\',\''+safe(d.url)+'\')">Im Portal testen ↗</button>').join("");
+  return '<article id="app-'+slug(a.repository||a.name)+'" class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span><span class="pill">'+(internal?"Internes Modul":"Repository-Projekt")+'</span></div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc||"Projekt aus dem vorhandenen Inventar.")+(a.repository?'<br><small>Repository: '+safe(a.repository)+'</small>':"")+'</p><div class="actions">'+embedded+links+'</div></article>';
+ }).join("")||'<p class="note">Keine passenden Projekte gefunden.</p>';
 }
-function toggleGroup(b){b.parentElement.classList.toggle('open')}
-function openApp(name,path){const v=document.getElementById('viewer'),f=document.getElementById('app-frame');document.getElementById('viewer-title').textContent=name;document.getElementById('frame-fallback').hidden=true;f.hidden=false;f.src=path;v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'start'})}
-function closeViewer(){document.getElementById('viewer').classList.remove('show');document.getElementById('app-frame').src='about:blank'}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;render()}));
-search.addEventListener('input',render);
+function toggleGroup(b){b.parentElement.classList.toggle("open")}
+function showViewer(name,url){
+ const v=document.getElementById("viewer"),f=document.getElementById("app-frame"),fallback=document.getElementById("frame-fallback");
+ document.getElementById("viewer-title").textContent=name;
+ document.getElementById("fallback-link").href=url;
+ fallback.hidden=false;f.hidden=false;f.src=url;v.classList.add("show");v.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function openApp(name,path){showViewer(name,path)}
+function closeViewer(){document.getElementById("viewer").classList.remove("show");document.getElementById("app-frame").src="about:blank"}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");active=b.dataset.filter;render()}));
+search.addEventListener("input",render);
 async function loadRegistry(){
  try{
-  const response=await fetch('/api/railway-project-registry',{cache:'no-store'});
-  if(!response.ok)throw new Error('registry unavailable');
+  const response=await fetch("/api/railway-project-registry",{cache:"no-store"});
+  if(!response.ok)throw new Error("registry unavailable");
   const data=await response.json();
-  const projects=(data.projects||[]).map(p=>({name:p.name,cat:p.category,desc:'Projekt aus dem bestehenden GitHub-/Render-Inventar. Mehrere Deployments desselben Repositories werden unter einem Projekteingang zusammengefasst.',repository:p.repository,deployments:p.deployments}));
-  apps=[...internalApps,...projects];
-  document.querySelector('#project-count').textContent=String(data.unique_repositories||projects.length)+' eindeutige Repositories';
-  render();
- }catch(e){document.querySelector('#project-count').textContent='Projektinventar derzeit nicht abrufbar';render()}
+  const projects=(data.projects||[]).map(p=>({name:p.name,cat:p.category,desc:"Projekt aus dem bestehenden GitHub-/Render-Inventar. Mehrere Deployments desselben Repositories werden unter einem Projekteingang zusammengefasst.",repository:p.repository,deployments:p.deployments}));
+  apps=internalApps.concat(projects);
+  document.getElementById("project-count").textContent=(data.unique_repositories||projects.length)+" eindeutige Repositories · mehrere Deployments je Projekt gebündelt";
+ }catch(e){document.getElementById("project-count").textContent="Projektinventar derzeit nicht abrufbar"}
+ populateSubmenus();render();
 }
-loadRegistry();
+populateSubmenus();loadRegistry();
 </script></body></html>
