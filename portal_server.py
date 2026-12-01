@@ -263,6 +263,7 @@ def railway_project_registry():
         "ariandomimate-blip/autokrypt-b-rse": {"url": "https://autokrypt-borse-production.up.railway.app/", "service": "Autokrypt Börse", "status": "SUCCESS"},
         "gaussa72-boop/aurealis-shopping-ai": {"url": "https://aurealis-shopping-ai-production.up.railway.app/", "service": "Aurealis Shopping AI", "status": "SUCCESS"},
         "gaussa72-boop/aurealis-creative-ai": {"url": "https://aurealis-omnia-production.up.railway.app/", "service": "Aurealis Omnia", "status": "SUCCESS"},
+        "gaussa72-boop/ultra_ki_merge": {"url": "https://aurealis-omnia-alliance-dashboard-production.up.railway.app/", "service": "Aurealis Omnia Alliance Dashboard", "status": "SUCCESS"},
         "gaussa72-boop/quantum-shield": {"url": None, "service": "ULTIMA Membership API", "status": "WAITING_FOR_DATABASE", "reason": "Benötigt eine geprüfte PostgreSQL-Verbindung und SECRET_KEY; vorhandene Render-Datenbanken wurden nicht verändert."},
     }
     projects = []
