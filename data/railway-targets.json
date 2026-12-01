@@ -1,0 +1,103 @@
+{
+  "ariandomimate-blip/drop-shipping": {
+    "url": "https://drop-shipping-production.up.railway.app/",
+    "service": "drop-shipping"
+  },
+  "gaussa72-boop/quantum.ki.ultra.pro.v2": {
+    "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/",
+    "service": "Quantum KI Ultra Pro V2"
+  },
+  "gaussa72-boop/quantum.ai.": {
+    "url": "https://quantum-ai-production-e93088cc.up.railway.app/",
+    "service": "Quantum AI"
+  },
+  "gaussa72-boop/quantum-ki-cat.chat.": {
+    "url": "https://quantum-ki-cat-chat-production.up.railway.app/",
+    "service": "Quantum KI Cat Chat"
+  },
+  "gaussa72-boop/ai-quantumlight": {
+    "url": "https://ai-quantumlight-production.up.railway.app/",
+    "service": "AI Quantumlight"
+  },
+  "gaussa72-boop/quantenformel": {
+    "url": "https://quantenformel-production.up.railway.app/",
+    "service": "Quantenformel"
+  },
+  "gaussa72-boop/quantum_singularity": {
+    "url": "https://quantum-singularity-production.up.railway.app/",
+    "service": "Quantum Singularity"
+  },
+  "gaussa72-boop/ionos-ki": {
+    "url": "https://ionos-ki-production.up.railway.app/",
+    "service": "IONOS KI"
+  },
+  "gaussa72-boop/galactic-ai-v3": {
+    "url": "https://galactic-ai-v3-production.up.railway.app/",
+    "service": "Galactic AI V3"
+  },
+  "gaussa72-boop/quantum.mirror.wonderland": {
+    "url": "https://quantum-mirror-wonderland-production.up.railway.app/",
+    "service": "Quantum Mirror Wonderland"
+  },
+  "gaussa72-boop/ate-rea-characterverse": {
+    "url": "https://ate-rea-characterverse-production.up.railway.app/",
+    "service": "Ate Rea Characterverse"
+  },
+  "gaussa72-boop/ate-rea-verm-chtnis": {
+    "url": "https://ate-rea-vermachtnis-production.up.railway.app/",
+    "service": "Ate Rea Vermächtnis"
+  },
+  "gaussa72-boop/note-ki": {
+    "url": "https://note-ki-production.up.railway.app/",
+    "service": "Note KI"
+  },
+  "gaussa72-boop/quantum-mirror-dark-wonderland": {
+    "url": "https://quantum-mirror-dark-mirror-production.up.railway.app/",
+    "service": "Quantum Mirror Dark Mirror"
+  },
+  "gaussa72-boop/neuroforge": {
+    "url": "https://neuroforge-systems-production.up.railway.app/",
+    "service": "Neuroforge Systems"
+  },
+  "gaussa72-boop/lichtkrieger": {
+    "url": "https://lichtkrieger-production.up.railway.app/",
+    "service": "Lichtkrieger"
+  },
+  "gaussa72-boop/omega.aurealis": {
+    "url": "https://omega-aurealis-production.up.railway.app/",
+    "service": "Omega Aurealis"
+  },
+  "gaussa72-boop/novatube": {
+    "url": "https://novatube-production.up.railway.app/",
+    "service": "NovaTube"
+  },
+  "gaussa72-boop/aurelis-creative-ai-studio": {
+    "url": "https://aurealis-creative-ai-studio-production.up.railway.app/",
+    "service": "Aurealis Creative AI Studio"
+  },
+  "ariandomimate-blip/autokrypt-b-rse": {
+    "url": "https://autokrypt-borse-production.up.railway.app/",
+    "service": "Autokrypt Börse"
+  },
+  "gaussa72-boop/aurealis-shopping-ai": {
+    "url": "https://aurealis-shopping-ai-production.up.railway.app/",
+    "service": "Aurealis Shopping AI"
+  },
+  "gaussa72-boop/aurealis-creative-ai": {
+    "url": "https://aurealis-omnia-production.up.railway.app/",
+    "service": "Aurealis Omnia"
+  },
+  "gaussa72-boop/ultra_ki_merge": {
+    "url": "https://aurealis-omnia-alliance-dashboard-production.up.railway.app/",
+    "service": "Aurealis Omnia Alliance Dashboard"
+  },
+  "gaussa72-boop/rea.signature": {
+    "url": "https://rea-signature-store-production.up.railway.app/",
+    "service": "Rea Signature Store"
+  },
+  "gaussa72-boop/quantum-shield": {
+    "url": null,
+    "service": "ULTIMA Membership API",
+    "reason": "Benötigt geprüfte PostgreSQL-Verbindung und sichere ADMIN-Konfiguration."
+  }
+}
