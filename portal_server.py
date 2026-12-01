@@ -192,7 +192,7 @@ def railway_project_registry():
         return jsonify({"projects": [], "source": "inventory unavailable"}), 503
     data = json.loads(source.read_text(encoding="utf-8"))
     targets = json.loads(target_source.read_text(encoding="utf-8")) if target_source.exists() else {}
-    excluded = {"gaussa72-boop/unify-app"}
+    excluded = set()
     grouped = {}
     for workspace in data.get("render", {}).get("distinct_workspaces", []):
         for item in workspace.get("projects", []):
@@ -237,14 +237,17 @@ def railway_project_registry():
     for key, entry in grouped.items():
         target = targets.get(key, {})
         entry["category"] = category(entry)
+        entry["name"] = target.get("service") or entry["name"]
         entry["render_url"] = entry["render_deployments"][0]["url"] if entry["render_deployments"] else None
         entry["render_urls"] = [d["url"] for d in entry["render_deployments"]]
         entry["railway_url"] = target.get("url")
+        entry["railway_deployments"] = target.get("railway_deployments", [])
         entry["railway_service"] = target.get("service")
         entry["railway_status"] = target.get("status", "NOT_DEPLOYED")
         entry["railway_reason"] = target.get("reason")
+        railway_items = target.get("railway_deployments") or ([{"name": target["service"], "url": target["url"]}] if target.get("url") else [])
         entry["deployments"] = ([{"name": d["name"], "url": d["url"], "platform": "Render"} for d in entry["render_deployments"]]
-                                + ([{"name": target["service"], "url": target["url"], "platform": "Railway"}] if target.get("url") else []))
+                                + [{"name": d["name"], "url": d["url"], "platform": "Railway"} for d in railway_items])
         projects.append(entry)
     projects.sort(key=lambda p: (p["category"], p["name"].lower()))
     return jsonify({"projects": projects, "unique_repositories": len(projects),
