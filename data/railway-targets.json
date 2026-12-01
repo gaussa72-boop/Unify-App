@@ -99,5 +99,9 @@
     "url": null,
     "service": "ULTIMA Membership API",
     "reason": "Benötigt geprüfte PostgreSQL-Verbindung und sichere ADMIN-Konfiguration."
+  },
+  "ariandomimate-blip/ate-rea-verm-chtnis-chronik": {
+    "url": "https://lyrical-assassin-production.up.railway.app/",
+    "service": "Lyrical Assassin"
   }
 }
