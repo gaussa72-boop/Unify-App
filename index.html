@@ -73,6 +73,7 @@ async function loadRegistry(){
     const entry=grouped.get(key);
     for(const d of [{name:item.name,url:item.url},...(item.subapps||[]).map(s=>({name:s.name,url:s.url}))])if(d.url&&!entry.render_deployments.some(x=>x.url===d.url))entry.render_deployments.push(d);
    }
+   for(const [key,target] of Object.entries(targets)){if(excluded.has(key))continue;if(!grouped.has(key))grouped.set(key,{repository:key,name:target.service||key.split("/").pop(),render_deployments:[]});}
    const categories=(name,repo)=>{const v=(name+" "+repo).toLowerCase();if(/shop|bullrun|sneaker|parfum|lyca|drop-shift|drop-shipping|rea.signature/.test(v))return "Shops & Commerce";if(/ate-rea|novatube|creative|characterverse|signature|cosmican/.test(v))return "Medien & Kreativ";if(/trading|krypto|aurealis|omega|autokrypt|investment/.test(v))return "Finanzen";if(/lichtkrieger|the-lord|unify|community|membership/.test(v))return "Community & Apps";return "KI & Forschung"};
    const projects=[...grouped.entries()].map(([key,p])=>{const target=targets[key]||{};return {...p,category:categories(p.name,p.repository),render_url:p.render_deployments[0]?.url||null,railway_url:target.url||null,railway_service:target.service||null,railway_status:target.status||"NOT_DEPLOYED",railway_reason:target.reason||null}}).sort((a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name));
    data={projects,unique_repositories:projects.length};
