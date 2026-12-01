@@ -47,10 +47,11 @@ function render(){
   const waitingDatabase=a.railway_status==="WAITING_FOR_DATABASE";
   const setupRequired=a.railway_status==="SETUP_REQUIRED";
   const aiKeyRequired=a.railway_status==="AI_KEY_REQUIRED";
+  const renderOnly=a.railway_status==="RENDER_ONLY";
   const renderLinks=(a.render_deployments||[]).map(d=>'<a class="btn" href="'+safe(d.url)+'" target="_blank" rel="noopener noreferrer">Render · '+safe(d.name||"Website")+' ↗</a>').join("");
-  const railwayLink=railwayUrl?'<a class="btn primary" href="'+safe(railwayUrl)+'" target="_blank" rel="noopener noreferrer">Railway öffnen ↗</a>':(waitingDatabase?'<span class="pill">Datenbankverbindung erforderlich</span>':'<span class="pill">Railway-Migration offen</span>');
+  const railwayLink=railwayUrl?'<a class="btn primary" href="'+safe(railwayUrl)+'" target="_blank" rel="noopener noreferrer">Railway öffnen ↗</a>':(waitingDatabase?'<span class="pill">Datenbankverbindung erforderlich</span>':renderOnly?'<span class="pill">Nur Render · bewusst</span>':'<span class="pill">Railway-Migration offen</span>');
   const action=renderLinks+railwayLink;
-  const state=crashed?'<span class="pill status-down">Deployment nicht verfügbar</span>':waitingDatabase?'<span class="pill">PostgreSQL-Verbindung fehlt</span>':setupRequired?'<span class="pill">Admin-Einrichtung ausstehend</span>':aiKeyRequired?'<span class="pill">KI-Provider nicht verbunden</span>':railwayUrl?'<span class="pill status-live">Railway · Live</span>':'<span class="pill">Migration offen</span>';
+  const state=crashed?'<span class="pill status-down">Deployment nicht verfügbar</span>':waitingDatabase?'<span class="pill">PostgreSQL-Verbindung fehlt</span>':setupRequired?'<span class="pill">Admin-Einrichtung ausstehend</span>':aiKeyRequired?'<span class="pill">KI-Provider nicht verbunden</span>':renderOnly?'<span class="pill">Render-only · gewollt</span>':railwayUrl?'<span class="pill status-live">Railway · Live</span>':'<span class="pill">Migration offen</span>';
   return '<article id="app-'+slug(a.repository||a.name)+'" class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span>'+state+'</div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc||"Projekt aus dem bestehenden Inventar.")+(a.repository?'<br><small>Repository: '+safe(a.repository)+'</small>':"")+'</p><div class="actions">'+action+'</div></article>';
  }).join("")||'<p class="note">Keine passenden Projekte gefunden.</p>';
 }
@@ -65,7 +66,7 @@ async function loadRegistry(){
    const [r,t]=await Promise.all([fetch("/data/project_registry.json",{cache:"no-store"}),fetch("/data/railway-targets.json",{cache:"no-store"})]);
    if(!r.ok||!t.ok)throw new Error("static registry unavailable");
    const raw=await r.json(),targets=await t.json(),grouped=new Map();
-   const excluded=new Set(["ariandomimate-blip/webshop.parfum","gaussa72-boop/unify-app"]);
+   const excluded=new Set(["gaussa72-boop/unify-app"]);
    for(const w of (raw.render?.distinct_workspaces||[]))for(const item of (w.projects||[])){
     const repo=String(item.repository||"").replace("https://github.com/","").replace(/\/$/,"");if(!repo)continue;
     const key=repo.toLowerCase();if(excluded.has(key))continue;
