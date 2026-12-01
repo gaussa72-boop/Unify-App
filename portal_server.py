@@ -211,7 +211,7 @@ def railway_project_registry():
                     entry["deployments"].append(subdeployment)
     def category(entry):
         value = (entry["name"] + " " + entry["repository"]).lower()
-        if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping"]):
+        if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping", "rea.signature"]):
             return "Shops & Commerce"
         if any(x in value for x in ["ate-rea", "novatube", "creative", "characterverse", "signature", "cosmican"]):
             return "Medien & Kreativ"
@@ -264,6 +264,7 @@ def railway_project_registry():
         "gaussa72-boop/aurealis-shopping-ai": {"url": "https://aurealis-shopping-ai-production.up.railway.app/", "service": "Aurealis Shopping AI", "status": "SUCCESS"},
         "gaussa72-boop/aurealis-creative-ai": {"url": "https://aurealis-omnia-production.up.railway.app/", "service": "Aurealis Omnia", "status": "SUCCESS"},
         "gaussa72-boop/ultra_ki_merge": {"url": "https://aurealis-omnia-alliance-dashboard-production.up.railway.app/", "service": "Aurealis Omnia Alliance Dashboard", "status": "SUCCESS"},
+        "gaussa72-boop/rea.signature": {"url": "https://rea-signature-store-production.up.railway.app/", "service": "Rea Signature Store", "status": "SUCCESS"},
         "gaussa72-boop/quantum-shield": {"url": None, "service": "ULTIMA Membership API", "status": "WAITING_FOR_DATABASE", "reason": "Benötigt eine geprüfte PostgreSQL-Verbindung und SECRET_KEY; vorhandene Render-Datenbanken wurden nicht verändert."},
     }
     projects = []
