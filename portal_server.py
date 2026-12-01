@@ -1,5 +1,5 @@
 import os
-from flask import Flask, send_from_directory, jsonify, Response, redirect
+from flask import Flask, send_from_directory, jsonify, Response, redirect, request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -168,3 +168,18 @@ def health():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", "10000")))
+
+
+# Railway-only landing page override. Render's main branch remains unchanged.
+@app.before_request
+def railway_landing_override():
+    if request.path == "/":
+        return send_from_directory(ROOT, "railway-home.html")
+
+@app.get("/workspace/")
+def railway_original_workspace():
+    return send_from_directory(ROOT, "index.html")
+
+@app.get("/ultima-logo.svg")
+def railway_ultima_logo():
+    return send_from_directory(ROOT, "ultima-logo.svg", mimetype="image/svg+xml")
