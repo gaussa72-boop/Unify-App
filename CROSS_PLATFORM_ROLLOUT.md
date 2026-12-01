@@ -1,10 +1,10 @@
 # ULTIMA – Cross-platform app rollout matrix
 
-Updated: 2026-11-28
+Updated: 2026-12-01
 
 ## Scope
 
-All 45 unique repositories currently visible in the two connected GitHub accounts are assigned a per-repository `CROSS_PLATFORM_RELEASE.md` rollout specification.
+All 48 unique repositories currently visible in the three connected GitHub accounts are tracked in this rollout matrix. A per-repository `CROSS_PLATFORM_RELEASE.md` specification exists for the original inventory; newly discovered repositories are explicitly classified below before any app wrapper or build is planned.
 
 Each product is planned for:
 - Android APK/AAB
@@ -70,6 +70,10 @@ Each product is planned for:
 - [ ] [gaussa72-boop/Neuroforge](https://github.com/gaussa72-boop/Neuroforge) – release spec committed; app implementation, signing, builds and tests still pending
 - [ ] [gaussa72-boop/Aurealis-Shopping-AI](https://github.com/gaussa72-boop/Aurealis-Shopping-AI) – release spec committed; app implementation, signing, builds and tests still pending
 
+- [gaussa72-boop/ultima-cloud](https://github.com/gaussa72-boop/ultima-cloud) – newly discovered 2026-12-01; backend scaffold for ULTIMA Data Central. README confirms a locked service scaffold with no production database connections or profile reads. Classify as backend/API for now; do not create a fake native wrapper. Render service `ultima-data-central` is live; its admin UI and approved read-only adapters remain future work.
+- [Itsanormalconversation/Autokrypt](https://github.com/Itsanormalconversation/Autokrypt) – newly discovered 2026-12-01; README describes a PHP pattern-recognition framework/library. Treat as SDK/library until an actual user-facing frontend is confirmed; review its licensing terms before commercial reuse.
+- [Itsanormalconversation/ULTIMA-ONE](https://github.com/Itsanormalconversation/ULTIMA-ONE) – newly discovered 2026-12-01; repository is empty (GitHub reports no files). Hold platform classification and builds until source code is added.
+
 ## Required implementation order
 
 1. Inspect each repository and determine if it is a frontend, full-stack application, backend/API, game, or infrastructure repository.
@@ -81,9 +85,11 @@ Each product is planned for:
 
 ## Deployment / current service status
 
-Live Render API recheck on 2026-11-28: 85 services across the three connected workspaces; all 85 reported `not_suspended` (55 Workspace One, 6 Phenex, 24 Workspace 30). 84 report Auto Deploy enabled and one reports Auto Deploy disabled. `not_suspended` does not mean latest deployment is healthy. See `DEPLOYMENT_ENVIRONMENT_MATRIX.md` for service-to-repository mapping and environment-variable requirements.
+Live Render API recheck on 2026-12-01: 94 services across the three connected workspaces — Workspace One 59, Adiphenex 10, Gauss 25. All 94 reported `not_suspended`; 93 had Auto Deploy enabled and one had Auto Deploy disabled. `not_suspended` is not proof of a healthy deployment.
 
-A read of the three connected Render workspaces on 2026-11-28 returned 85 services: Workspace One 55, Phenex 6, Workspace 30 24. The Render API marked all 85 listed services as suspended in this inventory response. No restart, paid plan change, or deployment was triggered as part of this app-preparation pass. Re-check actual service state before resuming; resuming services may incur charges.
+Billing recovery check on 2026-12-01: `pipeline_minutes_exhausted` events were recorded for 56 Workspace One services and 25 Gauss services; none were found in Adiphenex. Subsequent successful builds/deployments on 2026-12-01 confirmed that the build pipeline was available again in Workspace One and Gauss. For 35 services whose newest deployment still showed `build_failed` on the newest commit, exactly one retry was started per service and commit. All 35 retries were subsequently verified as `live`. The remaining affected services already had a successful latest deployment and were not retried. No paid plans, service plans, secrets, or production databases were changed.
+
+The 94-service inventory and latest deployment checks are a point-in-time snapshot. A `live` deployment does not replace application-level smoke tests, authenticated workflow tests, or database-integrity checks. Continue to verify each service's actual health endpoint and application behavior before marking a product fully tested.
 
 ## Important boundaries
 
