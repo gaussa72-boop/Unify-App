@@ -1,4 +1,4 @@
-import os
+import os, json
 from flask import Flask, send_from_directory, jsonify, Response, redirect, request
 from pathlib import Path
 
@@ -183,3 +183,49 @@ def railway_original_workspace():
 @app.get("/ultima-logo.svg")
 def railway_ultima_logo():
     return send_from_directory(ROOT, "ultima-logo.svg", mimetype="image/svg+xml")
+
+@app.get("/api/railway-project-registry")
+def railway_project_registry():
+    source = ROOT / "data" / "project_registry.json"
+    if not source.exists():
+        return jsonify({"projects": [], "source": "inventory unavailable"})
+    data = json.loads(source.read_text(encoding="utf-8"))
+    grouped = {}
+    for workspace in data.get("render", {}).get("distinct_workspaces", []):
+        for item in workspace.get("projects", []):
+            repo = (item.get("repository") or "").strip()
+            if not repo:
+                continue
+            key = repo.lower().replace("https://github.com/", "").rstrip("/")
+            entry = grouped.setdefault(key, {
+                "repository": repo,
+                "name": repo.split("/", 1)[-1],
+                "deployments": []
+            })
+            deployment = {"name": item.get("name") or "", "url": item.get("url") or ""}
+            if deployment["url"] and deployment not in entry["deployments"]:
+                entry["deployments"].append(deployment)
+            for sub in item.get("subapps", []):
+                subdeployment = {"name": sub.get("name") or "Unterseite", "url": sub.get("url") or ""}
+                if subdeployment["url"] and subdeployment not in entry["deployments"]:
+                    entry["deployments"].append(subdeployment)
+    def category(entry):
+        value = (entry["name"] + " " + entry["repository"]).lower()
+        if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping"]):
+            return "Shops & Commerce"
+        if any(x in value for x in ["ate-rea", "novatube", "creative", "characterverse", "signature", "cosmican"]):
+            return "Medien & Kreativ"
+        if any(x in value for x in ["trading", "krypto", "aurealis", "omega", "autokrypt", "investment"]):
+            return "Finanzen"
+        if any(x in value for x in ["lichtkrieger", "the-lord", "unify", "community", "membership"]):
+            return "Community & Apps"
+        if any(x in value for x in ["ionos", "quantum", "neuroforge", "quanten", "ai-", "ultraki", "note-ki", "shield"]):
+            return "KI & Forschung"
+        return "Community & Apps"
+    projects = []
+    for entry in grouped.values():
+        entry["category"] = category(entry)
+        entry["deployments"].sort(key=lambda d: (d["name"], d["url"]))
+        projects.append(entry)
+    projects.sort(key=lambda p: (p["category"], p["name"].lower()))
+    return jsonify({"projects": projects, "unique_repositories": len(projects), "source": "project_registry.json"})
