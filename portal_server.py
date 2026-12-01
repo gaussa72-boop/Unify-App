@@ -222,10 +222,41 @@ def railway_project_registry():
         if any(x in value for x in ["ionos", "quantum", "neuroforge", "quanten", "ai-", "ultraki", "note-ki", "shield"]):
             return "KI & Forschung"
         return "Community & Apps"
+    # Only expose verified Railway destinations here. Render URLs from the
+    # source inventory are deliberately not passed to the Railway app launcher.
+    railway_targets = {
+        "ariandomimate-blip/drop-shipping": {
+            "url": "https://drop-shipping-production.up.railway.app/",
+            "service": "drop-shipping",
+            "status": "SUCCESS"
+        },
+        "ariandomimate-blip/aktiv-lyca": {
+            "url": "https://lyca-webshop-production.up.railway.app/",
+            "service": "lyca-webshop",
+            "status": "SUCCESS"
+        },
+        "ariandomimate-blip/webshop.parfum": {
+            "url": "https://parfum-webshop-production.up.railway.app/",
+            "service": "parfum-webshop",
+            "status": "CRASHED"
+        }
+    }
     projects = []
-    for entry in grouped.values():
+    for key, entry in grouped.items():
+        # ULTIMA Central is the portal itself, not a second app entry.
+        if key == "gaussa72-boop/unify-app":
+            continue
         entry["category"] = category(entry)
-        entry["deployments"].sort(key=lambda d: (d["name"], d["url"]))
+        target = railway_targets.get(key)
+        entry["railway_url"] = target["url"] if target else None
+        entry["railway_service"] = target["service"] if target else None
+        entry["railway_status"] = target["status"] if target else "NOT_DEPLOYED"
+        entry["deployments"] = ([{
+            "name": target["service"],
+            "url": target["url"],
+            "status": target["status"],
+            "platform": "Railway"
+        }] if target else [])
         projects.append(entry)
     projects.sort(key=lambda p: (p["category"], p["name"].lower()))
-    return jsonify({"projects": projects, "unique_repositories": len(projects), "source": "project_registry.json"})
+    return jsonify({"projects": projects, "unique_repositories": len(projects), "source": "project_registry.json", "link_policy": "Railway URLs only; non-migrated projects have no external launch link"})
