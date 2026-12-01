@@ -27,17 +27,7 @@
 <div class="section-head" id="infra"><div><h2>Infrastruktur & Verwaltung</h2><p>Die Plattformen, auf denen deine Anwendungen laufen und entwickelt werden.</p></div></div><div class="intro-grid"><article class="intro-card"><h3>Railway</h3><p>Primäre Hosting-Plattform für neue Projekte und schrittweise Migration.</p><div class="actions"><a class="btn" href="https://railway.com/project/0f70f47f-88dd-433d-874c-41599a418132" target="_blank" rel="noopener">Railway öffnen ↗</a></div></article><article class="intro-card"><h3>Render & Fly.io</h3><p>Bestehende Dienste und Datenbanken bleiben bis zur geprüften Migration erhalten.</p><div class="actions"><a class="btn" href="https://dashboard.render.com/" target="_blank" rel="noopener">Render ↗</a><a class="btn" href="https://fly.io/dashboard" target="_blank" rel="noopener">Fly.io ↗</a></div></article><article class="intro-card"><h3>GitHub</h3><p>Quellcode, Versionsverwaltung und automatische Bereitstellung nach Freigabe und Prüfung.</p><div class="actions"><a class="btn" href="https://github.com/gaussa72-boop" target="_blank" rel="noopener">gaussa72-boop ↗</a><a class="btn" href="https://github.com/ariandomimate-blip" target="_blank" rel="noopener">ariandomimate-blip ↗</a></div></article></div>
 <footer>ULTIMA Central · Railway Edition · Projektübersicht ohne erfundene Live-Statuswerte. Bestehende Dienste und Daten bleiben auf ihren jeweiligen Plattformen, bis eine Migration verifiziert wurde.</footer></main></div>
 <script>
-const internalApps=[
-{name:"ULTIMA AI",cat:"KI & Forschung",desc:"Assistenten-Prototyp und KI-Funktionen.",url:"/ultima-ai/"},
-{name:"Ideenbibliothek",cat:"KI & Forschung",desc:"Ideen, Forschungsansätze und Innovation.",url:"/ideas/"},
-{name:"Update Matrix",cat:"Infrastruktur",desc:"Projektupdates und redaktionelle Koordination.",url:"/update-matrix/"},
-{name:"Supermax Control Tower",cat:"Infrastruktur",desc:"Zentrales Kontroll- und Übersichtsmodul.",url:"/supermax/"},
-{name:"ULTIMA Unify",cat:"Community & Apps",desc:"Zentrale App- und Community-Oberfläche.",url:"/unify/"},
-{name:"ULTIMA Unity Merge Hub",cat:"Community & Apps",desc:"Zusammengeführte Projektoberfläche.",url:"/merge/"},
-{name:"Cosmican Lux Syndicate",cat:"Medien & Kreativ",desc:"Blog- und Community-Archiv.",url:"/cosmican/"},
-{name:"Admin-Bereich",cat:"Infrastruktur",desc:"Administrationsoberfläche gemäß vorhandener Authentifizierung.",url:"/admin/"},
-{name:"AI Studios",cat:"KI & Forschung",desc:"KI-Studio- und Kreativmodule.",url:"/ai-studios/"}
-];
+const internalApps=[];
 let apps=internalApps.slice(),active="Alle";
 const grid=document.getElementById("apps"),search=document.getElementById("search");
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -54,12 +44,13 @@ function render(){
   const internal=!!a.url;
   const railwayUrl=a.railway_url||"";
   const crashed=a.railway_status==="CRASHED";
-  const action=internal
-    ? '<a class="btn primary" href="'+safe(a.url)+'">Intern öffnen ↗</a>'
-    : railwayUrl
-      ? '<a class="btn '+(crashed?'gold':'primary')+'" href="'+safe(railwayUrl)+'" target="_blank" rel="noopener noreferrer">'+(crashed?'Railway-Link prüfen ↗':'Auf Railway öffnen ↗')+'</a>'
+  const waitingDatabase=a.railway_status==="WAITING_FOR_DATABASE";
+  const action=railwayUrl
+    ? '<a class="btn primary" href="'+safe(railwayUrl)+'" target="_blank" rel="noopener noreferrer">Auf Railway öffnen ↗</a>'
+    : waitingDatabase
+      ? '<span class="pill">Datenbankverbindung erforderlich</span>'
       : '<span class="pill">Noch nicht auf Railway deployed</span>';
-  const state=internal?'<span class="pill status-live">Internes Modul</span>':crashed?'<span class="pill status-down">Deployment abgestürzt</span>':railwayUrl?'<span class="pill status-live">Railway · Live</span>':'<span class="pill">Migration offen</span>';
+  const state=crashed?'<span class="pill status-down">Deployment abgestürzt</span>':railwayUrl?'<span class="pill status-live">Railway · Live</span>':waitingDatabase?'<span class="pill">Wartet auf PostgreSQL</span>':'<span class="pill">Migration offen</span>';
   return '<article id="app-'+slug(a.repository||a.name)+'" class="app-card"><div class="meta"><span>'+safe(a.cat)+'</span>'+state+'</div><h3>'+safe(a.name)+'</h3><p>'+safe(a.desc||"Projekt aus dem bestehenden Inventar.")+(a.repository?'<br><small>Repository: '+safe(a.repository)+'</small>':"")+'</p><div class="actions">'+action+'</div></article>';
  }).join("")||'<p class="note">Keine passenden Projekte gefunden.</p>';
 }
@@ -75,8 +66,8 @@ async function loadRegistry(){
    name:p.name,cat:p.category,
    desc:p.railway_url
      ? "Eigenständige Anwendung. Öffnet direkt unter ihrer Railway-Adresse."
-     : "Im Projektinventar vorhanden, aber noch nicht als eigenständiger Railway-Service bereitgestellt.",
-   repository:p.repository,railway_url:p.railway_url,railway_status:p.railway_status
+     : (p.railway_reason || "Im Projektinventar vorhanden, aber noch nicht als eigenständiger Railway-Service bereitgestellt."),
+   repository:p.repository,railway_url:p.railway_url,railway_status:p.railway_status,railway_reason:p.railway_reason
   }));
   apps=internalApps.concat(projects);
   document.getElementById("project-count").textContent=(data.unique_repositories||projects.length)+" eindeutige Repositories · Railway-Links werden nur für bestätigte Deployments angezeigt";
