@@ -12,7 +12,17 @@
   "gaussa72-boop/quantum.ki.ultra.pro.v2": {
     "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/",
     "service": "Quantum KI Ultra Pro V2",
-    "status": "SUCCESS"
+    "status": "SUCCESS",
+    "railway_deployments": [
+      {
+        "name": "Quantum KI Ultra Pro V2",
+        "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/"
+      },
+      {
+        "name": "Aurealis Infinity",
+        "url": "https://aurealis-infinity-production.up.railway.app/"
+      }
+    ]
   },
   "gaussa72-boop/quantum.ai.": {
     "url": "https://quantum-ai-production-e93088cc.up.railway.app/",
@@ -230,5 +240,32 @@
     "service": "Webshop Parfum",
     "status": "RENDER_ONLY",
     "reason": "Bleibt bewusst ausschließlich auf Render; kein Railway-Service angelegt."
+  },
+  "gaussa72-boop/unify-app": {
+    "url": null,
+    "service": "ULTIMA Central & Network Apps",
+    "status": "SUCCESS",
+    "railway_deployments": [
+      {
+        "name": "ULTIMA Central",
+        "url": "https://ultima-central-production.up.railway.app/"
+      },
+      {
+        "name": "Aurealis Network",
+        "url": "https://aurealis-network-production.up.railway.app/"
+      },
+      {
+        "name": "ULTIMA Sun Singularity",
+        "url": "https://ultima-sun-singularity-production.up.railway.app/"
+      },
+      {
+        "name": "Zenmachanik Rea",
+        "url": "https://zenmachanik-rea-production.up.railway.app/"
+      },
+      {
+        "name": "ULTIMA OS Workspace",
+        "url": "https://ultima-os-workspace-production.up.railway.app/"
+      }
+    ]
   }
 }
