@@ -187,28 +187,40 @@ def railway_ultima_logo():
 @app.get("/api/railway-project-registry")
 def railway_project_registry():
     source = ROOT / "data" / "project_registry.json"
+    target_source = ROOT / "data" / "railway-targets.json"
     if not source.exists():
-        return jsonify({"projects": [], "source": "inventory unavailable"})
+        return jsonify({"projects": [], "source": "inventory unavailable"}), 503
     data = json.loads(source.read_text(encoding="utf-8"))
+    targets = json.loads(target_source.read_text(encoding="utf-8")) if target_source.exists() else {}
+    excluded = {
+        "ariandomimate-blip/aktiv-lyca", "ariandomimate-blip/rothshild-order",
+        "ariandomimate-blip/sneaker", "ariandomimate-blip/webshop.parfum",
+        "gaussa72-boop/bullrun.apparel", "gaussa72-boop/ionos-7",
+        "gaussa72-boop/ki-game-mod", "gaussa72-boop/ultraki.ai",
+        "gaussa72-boop/ultra-ki-v2", "gaussa72-boop/quantum.k",
+        "gaussa72-boop/ionos-8", "gaussa72-boop/ipad-app.ionos-7",
+        "gaussa72-boop/unify-app"
+    }
     grouped = {}
     for workspace in data.get("render", {}).get("distinct_workspaces", []):
         for item in workspace.get("projects", []):
-            repo = (item.get("repository") or "").strip()
+            repo = (item.get("repository") or "").replace("https://github.com/", "").strip().rstrip("/")
             if not repo:
                 continue
-            key = repo.lower().replace("https://github.com/", "").rstrip("/")
+            key = repo.lower()
+            if key in excluded:
+                continue
             entry = grouped.setdefault(key, {
                 "repository": repo,
-                "name": repo.split("/", 1)[-1],
-                "deployments": []
+                "name": item.get("name") or repo.split("/", 1)[-1],
+                "render_deployments": []
             })
-            deployment = {"name": item.get("name") or "", "url": item.get("url") or ""}
-            if deployment["url"] and deployment not in entry["deployments"]:
-                entry["deployments"].append(deployment)
-            for sub in item.get("subapps", []):
-                subdeployment = {"name": sub.get("name") or "Unterseite", "url": sub.get("url") or ""}
-                if subdeployment["url"] and subdeployment not in entry["deployments"]:
-                    entry["deployments"].append(subdeployment)
+            candidates = [{"name": item.get("name") or "", "url": item.get("url") or ""}]
+            candidates.extend({"name": sub.get("name") or "Unterseite", "url": sub.get("url") or ""}
+                              for sub in item.get("subapps", []))
+            for deployment in candidates:
+                if deployment["url"] and deployment not in entry["render_deployments"]:
+                    entry["render_deployments"].append(deployment)
     def category(entry):
         value = (entry["name"] + " " + entry["repository"]).lower()
         if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping", "rea.signature"]):
@@ -219,71 +231,21 @@ def railway_project_registry():
             return "Finanzen"
         if any(x in value for x in ["lichtkrieger", "the-lord", "unify", "community", "membership"]):
             return "Community & Apps"
-        if any(x in value for x in ["ionos", "quantum", "neuroforge", "quanten", "ai-", "ultraki", "note-ki", "shield"]):
-            return "KI & Forschung"
-        return "Community & Apps"
-    # Only expose verified Railway destinations here. Render URLs from the
-    # source inventory are deliberately not passed to the Railway app launcher.
-    # Only services with a verified successful Railway deployment receive a launch URL.
-    # Excluded brands and legacy repositories are intentionally not duplicated in this portal.
-    excluded_repositories = {
-        "ariandomimate-blip/aktiv-lyca",
-        "ariandomimate-blip/rothshild-order",
-        "ariandomimate-blip/sneaker",
-        "ariandomimate-blip/webshop.parfum",
-        "gaussa72-boop/bullrun.apparel",
-        "gaussa72-boop/ionos-7",
-        "gaussa72-boop/ki-game-mod",
-        "gaussa72-boop/ultraki.ai",
-        "gaussa72-boop/ultra-ki-v2",
-        "gaussa72-boop/quantum.k",
-        "gaussa72-boop/ionos-8",
-        "gaussa72-boop/ipad-app.ionos-7",
-    }
-    railway_targets = {
-        "ariandomimate-blip/drop-shipping": {"url": "https://drop-shipping-production.up.railway.app/", "service": "drop-shipping", "status": "SUCCESS"},
-        "gaussa72-boop/quantum.ki.ultra.pro.v2": {"url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/", "service": "Quantum KI Ultra Pro V2", "status": "SUCCESS"},
-        "gaussa72-boop/quantum.ai.": {"url": "https://quantum-ai-production-e93088cc.up.railway.app/", "service": "Quantum AI", "status": "SUCCESS"},
-        "gaussa72-boop/quantum-ki-cat.chat.": {"url": "https://quantum-ki-cat-chat-production.up.railway.app/", "service": "Quantum KI Cat Chat", "status": "SUCCESS"},
-        "gaussa72-boop/ai-quantumlight": {"url": "https://ai-quantumlight-production.up.railway.app/", "service": "AI Quantumlight", "status": "SUCCESS"},
-        "gaussa72-boop/quantenformel": {"url": "https://quantenformel-production.up.railway.app/", "service": "Quantenformel", "status": "SUCCESS"},
-        "gaussa72-boop/quantum_singularity": {"url": "https://quantum-singularity-production.up.railway.app/", "service": "Quantum Singularity", "status": "SUCCESS"},
-        "gaussa72-boop/ionos-ki": {"url": "https://ionos-ki-production.up.railway.app/", "service": "IONOS KI", "status": "SUCCESS"},
-        "gaussa72-boop/galactic-ai-v3": {"url": "https://galactic-ai-v3-production.up.railway.app/", "service": "Galactic AI V3", "status": "SUCCESS"},
-        "gaussa72-boop/quantum.mirror.wonderland": {"url": "https://quantum-mirror-wonderland-production.up.railway.app/", "service": "Quantum Mirror Wonderland", "status": "SUCCESS"},
-        "gaussa72-boop/ate-rea-characterverse": {"url": "https://ate-rea-characterverse-production.up.railway.app/", "service": "Ate Rea Characterverse", "status": "SUCCESS"},
-        "gaussa72-boop/ate-rea-verm-chtnis": {"url": "https://ate-rea-vermachtnis-production.up.railway.app/", "service": "Ate Rea Vermächtnis", "status": "SUCCESS"},
-        "gaussa72-boop/note-ki": {"url": "https://note-ki-production.up.railway.app/", "service": "Note KI", "status": "SUCCESS"},
-        "gaussa72-boop/quantum-mirror-dark-wonderland": {"url": "https://quantum-mirror-dark-mirror-production.up.railway.app/", "service": "Quantum Mirror Dark Mirror", "status": "SUCCESS"},
-        "gaussa72-boop/neuroforge": {"url": "https://neuroforge-systems-production.up.railway.app/", "service": "Neuroforge Systems", "status": "SUCCESS"},
-        "gaussa72-boop/lichtkrieger": {"url": "https://lichtkrieger-production.up.railway.app/", "service": "Lichtkrieger", "status": "SUCCESS"},
-        "gaussa72-boop/omega.aurealis": {"url": "https://omega-aurealis-production.up.railway.app/", "service": "Omega Aurealis", "status": "SUCCESS"},
-        "gaussa72-boop/novatube": {"url": "https://novatube-production.up.railway.app/", "service": "NovaTube", "status": "SUCCESS"},
-        "gaussa72-boop/aurelis-creative-ai-studio": {"url": "https://aurealis-creative-ai-studio-production.up.railway.app/", "service": "Aurealis Creative AI Studio", "status": "SUCCESS"},
-        "ariandomimate-blip/autokrypt-b-rse": {"url": "https://autokrypt-borse-production.up.railway.app/", "service": "Autokrypt Börse", "status": "SUCCESS"},
-        "gaussa72-boop/aurealis-shopping-ai": {"url": "https://aurealis-shopping-ai-production.up.railway.app/", "service": "Aurealis Shopping AI", "status": "SUCCESS"},
-        "gaussa72-boop/aurealis-creative-ai": {"url": "https://aurealis-omnia-production.up.railway.app/", "service": "Aurealis Omnia", "status": "SUCCESS"},
-        "gaussa72-boop/ultra_ki_merge": {"url": "https://aurealis-omnia-alliance-dashboard-production.up.railway.app/", "service": "Aurealis Omnia Alliance Dashboard", "status": "SUCCESS"},
-        "gaussa72-boop/rea.signature": {"url": "https://rea-signature-store-production.up.railway.app/", "service": "Rea Signature Store", "status": "SUCCESS"},
-        "gaussa72-boop/quantum-shield": {"url": None, "service": "ULTIMA Membership API", "status": "WAITING_FOR_DATABASE", "reason": "Benötigt eine geprüfte PostgreSQL-Verbindung und SECRET_KEY; vorhandene Render-Datenbanken wurden nicht verändert."},
-    }
+        return "KI & Forschung"
     projects = []
     for key, entry in grouped.items():
-        # ULTIMA Central is the portal itself, not a second app entry.
-        if key == "gaussa72-boop/unify-app" or key in excluded_repositories:
-            continue
+        target = targets.get(key, {})
         entry["category"] = category(entry)
-        target = railway_targets.get(key)
-        entry["railway_url"] = target["url"] if target else None
-        entry["railway_service"] = target["service"] if target else None
-        entry["railway_status"] = target["status"] if target else "NOT_DEPLOYED"
-        entry["railway_reason"] = target.get("reason") if target else None
-        entry["deployments"] = ([{
-            "name": target["service"],
-            "url": target["url"],
-            "status": target["status"],
-            "platform": "Railway"
-        }] if target and target.get("url") else [])
+        entry["render_url"] = entry["render_deployments"][0]["url"] if entry["render_deployments"] else None
+        entry["render_urls"] = [d["url"] for d in entry["render_deployments"]]
+        entry["railway_url"] = target.get("url")
+        entry["railway_service"] = target.get("service")
+        entry["railway_status"] = target.get("status", "NOT_DEPLOYED")
+        entry["railway_reason"] = target.get("reason")
+        entry["deployments"] = ([{"name": d["name"], "url": d["url"], "platform": "Render"} for d in entry["render_deployments"]]
+                                + ([{"name": target["service"], "url": target["url"], "platform": "Railway"}] if target.get("url") else []))
         projects.append(entry)
     projects.sort(key=lambda p: (p["category"], p["name"].lower()))
-    return jsonify({"projects": projects, "unique_repositories": len(projects), "source": "project_registry.json", "link_policy": "Railway URLs only; non-migrated projects have no external launch link"})
+    return jsonify({"projects": projects, "unique_repositories": len(projects),
+                    "source": "project_registry.json + railway-targets.json",
+                    "link_policy": "Render and Railway direct links; excluded shop and brand integrations remain separate"})
