@@ -162,6 +162,61 @@ def updates_home():
 def updates_assets(filename):
     return send_from_directory(ROOT / "updates", filename)
 
+@app.get("/api/railway-project-registry")
+def railway_project_registry():
+    source = ROOT / "data" / "project_registry.json"
+    target_source = ROOT / "data" / "railway-targets.json"
+    if not source.exists():
+        return jsonify({"projects": [], "source": "inventory unavailable"}), 503
+    data = json.loads(source.read_text(encoding="utf-8"))
+    targets = json.loads(target_source.read_text(encoding="utf-8")) if target_source.exists() else {}
+    excluded = {
+        "ariandomimate-blip/aktiv-lyca", "ariandomimate-blip/rothshild-order",
+        "ariandomimate-blip/sneaker", "ariandomimate-blip/webshop.parfum",
+        "gaussa72-boop/bullrun.apparel", "gaussa72-boop/ionos-7",
+        "gaussa72-boop/ki-game-mod", "gaussa72-boop/ultraki.ai",
+        "gaussa72-boop/ultra-ki-v2", "gaussa72-boop/quantum.k",
+        "gaussa72-boop/ionos-8", "gaussa72-boop/ipad-app.ionos-7",
+        "gaussa72-boop/unify-app"
+    }
+    grouped = {}
+    for workspace in data.get("render", {}).get("distinct_workspaces", []):
+        for item in workspace.get("projects", []):
+            repo = (item.get("repository") or "").replace("https://github.com/", "").strip().rstrip("/")
+            if not repo:
+                continue
+            key = repo.lower()
+            if key in excluded:
+                continue
+            entry = grouped.setdefault(key, {"repository": repo, "name": item.get("name") or repo.split("/", 1)[-1], "render_deployments": []})
+            candidates = [{"name": item.get("name") or "", "url": item.get("url") or ""}]
+            candidates.extend({"name": sub.get("name") or "Unterseite", "url": sub.get("url") or ""} for sub in item.get("subapps", []))
+            for deployment in candidates:
+                if deployment["url"] and deployment not in entry["render_deployments"]:
+                    entry["render_deployments"].append(deployment)
+    def category(entry):
+        value = (entry["name"] + " " + entry["repository"]).lower()
+        if any(x in value for x in ["shop", "bullrun", "sneaker", "parfum", "lyca", "drop-shift", "drop-shipping", "rea.signature"]): return "Shops & Commerce"
+        if any(x in value for x in ["ate-rea", "novatube", "creative", "characterverse", "signature", "cosmican"]): return "Medien & Kreativ"
+        if any(x in value for x in ["trading", "krypto", "aurealis", "omega", "autokrypt", "investment"]): return "Finanzen"
+        if any(x in value for x in ["lichtkrieger", "the-lord", "unify", "community", "membership"]): return "Community & Apps"
+        return "KI & Forschung"
+    projects = []
+    for key, entry in grouped.items():
+        target = targets.get(key, {})
+        entry["category"] = category(entry)
+        entry["render_url"] = entry["render_deployments"][0]["url"] if entry["render_deployments"] else None
+        entry["render_urls"] = [d["url"] for d in entry["render_deployments"]]
+        entry["railway_url"] = target.get("url")
+        entry["railway_service"] = target.get("service")
+        entry["railway_status"] = target.get("status", "NOT_DEPLOYED")
+        entry["railway_reason"] = target.get("reason")
+        entry["deployments"] = ([{"name": d["name"], "url": d["url"], "platform": "Render"} for d in entry["render_deployments"]]
+                                + ([{"name": target["service"], "url": target["url"], "platform": "Railway"}] if target.get("url") else []))
+        projects.append(entry)
+    projects.sort(key=lambda p: (p["category"], p["name"].lower()))
+    return jsonify({"projects": projects, "unique_repositories": len(projects), "source": "project_registry.json + railway-targets.json", "link_policy": "Render and Railway direct links; excluded shop and brand integrations remain separate"})
+
 @app.get("/health")
 def health():
     return jsonify(status="ok", service="ultima-central", mode="portfolio-launcher", cosmican="available", identity="global-identity-api", website_registry="public", admin="separate-secure-control-center"), 200
