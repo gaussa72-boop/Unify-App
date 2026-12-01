@@ -68,7 +68,7 @@ async function loadRegistry(){
    const [r,t]=await Promise.all([fetch("/data/project_registry.json",{cache:"no-store"}),fetch("/data/railway-targets.json",{cache:"no-store"})]);
    if(!r.ok||!t.ok)throw new Error("static registry unavailable");
    const raw=await r.json(),targets=await t.json(),grouped=new Map();
-   const excluded=new Set([]);
+   const excluded=new Set(["ariandomimate-blip/aktiv-lyca","ariandomimate-blip/rothshild-order","ariandomimate-blip/sneaker","gaussa72-boop/bullrun.apparel"]);
    for(const w of (raw.render?.distinct_workspaces||[]))for(const item of (w.projects||[])){
     const repo=String(item.repository||"").replace("https://github.com/","").replace(/\/$/,"");if(!repo)continue;
     const key=repo.toLowerCase();if(excluded.has(key))continue;
