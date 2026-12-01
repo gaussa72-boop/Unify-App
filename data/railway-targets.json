@@ -10,7 +10,7 @@
     "status": "SUCCESS"
   },
   "gaussa72-boop/quantum.ki.ultra.pro.v2": {
-    "url": "https://quantum-ki-ultra-pro-v2-production.up.railway.app/",
+    "url": null,
     "service": "Quantum KI Ultra Pro V2",
     "status": "SUCCESS",
     "railway_deployments": [
@@ -22,7 +22,8 @@
         "name": "Aurealis Infinity",
         "url": "https://aurealis-infinity-production.up.railway.app/"
       }
-    ]
+    ],
+    "reason": "Quantum KI Ultra Pro V2 und Aurealis Infinity laufen als getrennte Railway-Services."
   },
   "gaussa72-boop/quantum.ai.": {
     "url": "https://quantum-ai-production-e93088cc.up.railway.app/",
@@ -266,6 +267,7 @@
         "name": "ULTIMA OS Workspace",
         "url": "https://ultima-os-workspace-production.up.railway.app/"
       }
-    ]
+    ],
+    "reason": "ULTIMA Central, Aurealis Network, ULTIMA Sun Singularity, Zenmachanik Rea und ULTIMA OS Workspace laufen als getrennte Railway-Services."
   }
 }
