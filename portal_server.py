@@ -252,7 +252,7 @@ def railway_project_registry():
         "gaussa72-boop/galactic-ai-v3": {"url": "https://galactic-ai-v3-production.up.railway.app/", "service": "Galactic AI V3", "status": "SUCCESS"},
         "gaussa72-boop/quantum.mirror.wonderland": {"url": "https://quantum-mirror-wonderland-production.up.railway.app/", "service": "Quantum Mirror Wonderland", "status": "SUCCESS"},
         "gaussa72-boop/ate-rea-characterverse": {"url": "https://ate-rea-characterverse-production.up.railway.app/", "service": "Ate Rea Characterverse", "status": "SUCCESS"},
-        "gaussa72-boop/ate-rea-vermachtnis": {"url": "https://ate-rea-vermachtnis-production.up.railway.app/", "service": "Ate Rea Vermächtnis", "status": "SUCCESS"},
+        "gaussa72-boop/ate-rea-verm-chtnis": {"url": "https://ate-rea-vermachtnis-production.up.railway.app/", "service": "Ate Rea Vermächtnis", "status": "SUCCESS"},
         "gaussa72-boop/note-ki": {"url": "https://note-ki-production.up.railway.app/", "service": "Note KI", "status": "SUCCESS"},
         "gaussa72-boop/quantum-mirror-dark-wonderland": {"url": "https://quantum-mirror-dark-mirror-production.up.railway.app/", "service": "Quantum Mirror Dark Mirror", "status": "SUCCESS"},
         "gaussa72-boop/neuroforge": {"url": "https://neuroforge-systems-production.up.railway.app/", "service": "Neuroforge Systems", "status": "SUCCESS"},
