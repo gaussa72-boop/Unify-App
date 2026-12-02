@@ -86,7 +86,7 @@ Der Morgen hatte keinen neuen Weg versprochen. Er hatte nur gezeigt, dass ein We
 
 **Methodische Randnotiz:** Getrennte Messreihen, Zeitstempel, Kalibrierstatus, Sensorpositionen und Unsicherheitsbereiche sind reale Prinzipien nachvollziehbarer Datenauswertung. Ihre Verwendung in der Handlung macht das erzählte Signal nicht zu einem realen wissenschaftlichen Befund.
 
-**Quellen- und Belegstatus:** Eigenständige fiktionale Fortsetzung auf Basis der zugänglichen Ate-Rea-Chroniken vom 1. Dezember 2026: „Die Stadt, die dem Kontinent folgte“, „Die Kartothek vor dem ersten Rand“ und „Das Echo unter dem stillen Meer“. Das Motiv der Lebensblume knüpft außerdem an AIte.docx, Seiten 1–3, an. Kein wörtlicher Originalchat; nicht zugängliche Projektchats wurden nicht als vollständig durchsucht ausgegeben.
+**Quellen- und Belegstatus:** Eigenständige fiktionale Fortsetzung auf Basis der zugänglichen Ate-Rea-Chroniken vom 1. Dezember 2026: „Die Stadt, die dem Kontinent folgte“, „Die Kartothek vor dem ersten Rand“ und „Das Echo unter dem stillen Meer“. Das Motiv der Lebensblume knüpft außerdem an die zugängliche Morgenchronik „Wenn das Minus zum Plus wird“ und den Technologiebeitrag „Die 3D-Lebensblume als Netzwerkgeometrie“ vom 1. Dezember 2026 an. In beiden Texten wird es als Symbol beziehungsweise Visualisierung eingeordnet. Kein wörtlicher Originalchat; nicht zugängliche Projektchats wurden nicht als vollständig durchsucht ausgegeben.
 
 ## Schlussvers
 
