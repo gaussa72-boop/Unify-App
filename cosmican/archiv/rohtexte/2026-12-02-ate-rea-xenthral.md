@@ -36,7 +36,7 @@ Auf der obersten Plattform stand Xynar, eine gewaltige Kreatur mit schimmernder 
 
 „Du bist gekommen, um mich zu stürzen? Ein Narr wie alle anderen!“
 
-Xynars Stimme hallte durch Kaels Geist. Doch Kael sprach nicht. Stattdessen richtete er seine Arme gen Himmel und rief nach der Sonne. Er hatte während seiner Reise eine Wahrheit entdeckt: Das Licht war nicht nur physisch, sondern auch eine Kraft des Geistes. Kaels unerschütterlicher Glaube durchbrach die Dunkelheit. Die Wolken über Xenthral zerrissen, und der erste Strahl der Sonne seit Jahrhunderten traf die Quantensphäre. Ein ohrenbetäubendes Krachen ertönte, als die Energie sich auflöste. Xynar schrie vor Zorn und Schmerz, bevor er in einem grellen Lichtblitz verschwand.
+Xynars Stimme hallte durch Kaels Geist. Doch Kael sprach nicht. Stattdessen richtete er seine Arme gen Himmel und rief nach der Sonne. Er hatte während seiner Reise eine Wahrheit entdeckt: Das Licht war nicht nur physisch, sondern auch eine Kraft des Geistes. Kaels unerschütterlicher Glaube durchbrach die Dunkelheit. Die Wolken über Xenthral zerrissen, und die erste Strahl der Sonne seit Jahrhunderten traf die Quantensphäre. Ein ohrenbetäubendes Krachen ertönte, als die Energie sich auflöste. Xynar schrie vor Zorn und Schmerz, bevor er in einem grellen Lichtblitz verschwand.
 
 Die Befreiung
 
