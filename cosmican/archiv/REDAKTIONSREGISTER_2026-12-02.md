@@ -29,3 +29,11 @@
 ## PDF-Nachweis
 - Die Geschichten sind dieselben Ate-Rea-Originale; ihre A4-Einzel-PDFs und die Sammelausgabe mit fünf Geschichten liegen als Gesprächsdateien vor.
 - Sammelausgabe: `2026-12-02_ate-rea_alle-neuen-geschichten_5-geschichten_A4.pdf` – 20 A4-Seiten, geprüft.
+
+
+## Finaler Status – 02.12.2026
+
+- **Render-Deployment:** `dep-dc856qss728c73f4088g` für Commit `ade04ea933a37bad22784d1efe6f51cf980f9ac6` erfolgreich abgeschlossen; Status `live`.
+- Dieses Deployment enthält beide neuen Spiegelungen: Mittagschronik „Die Brücke der stillen Signale“ und Abendchronik „Das Licht, das nicht gerufen werden wollte“, dazu Journalindex, getrenntes Archiv und diese Registerdatei.
+- **Auto-Deploy:** bleibt aktiviert (`yes`), Branch `main`, Dienst nicht suspendiert.
+- **Öffentliche HTTP-Prüfung:** in der aktuellen Laufumgebung wegen DNS-Auflösungsfehlern nicht möglich; daher keine Behauptung einer extern verifizierten Live-Auslieferung.
