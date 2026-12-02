@@ -145,3 +145,10 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 - Aktueller PR-Head: `4573123a50759a1b03d3d2925531db94cc208b0d`; PR offen und wieder ausdrücklich als Draft markiert.
 - PR #12 enthält jetzt die Mittags- und Abendchronik. Beide bleiben `archiviert – Veröffentlichung ausstehend`; kein Live-Release.
 - Eigenes A4-PDF der Abendchronik wurde erstellt. Der gemeinsame Reader ist weiterhin auf der geprüften Startseite nicht wirksam integriert.
+
+
+### Betriebsänderung nach dem 18:06-Nachtrag – 18:12 Uhr
+
+- Render-Service `Ate-Rea-Vermächtnis` hat einen neuen Main-Branch-Deploy für Commit `0b01fff6b3d5b35f872017820e43507a51e51818` begonnen (Deploy-ID `dep-dc851ufb9u1s73fq8avg`). Die Build-Logs melden `Build successful`; anschließend wechselte der Deploy auf `update_in_progress`. Beim letzten Poll war er noch nicht `live`.
+- Dieser Commit stammt aus dem Main-Branch und ist nicht der Draft-PR #12. Keine Zuordnung zu den hier archivierten Mittags-/Abendchroniken vornehmen.
+- Der Deploy wird nicht erneut ausgelöst. Nächster Schritt: Status weiter beobachten und erst nach `live` plus passendem Health-/Funktionsnachweis als veröffentlicht markieren.
