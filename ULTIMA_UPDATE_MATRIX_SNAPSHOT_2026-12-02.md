@@ -169,3 +169,11 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 - Das gemeinsame Script enthält getrennte warme Frauen-/Männerstimmen, Vorlesen, Pause und Stopp. Ob passende deutsche Stimmen auf dem Endgerät verfügbar sind, sowie tatsächliches Vorlesen und Mobile-Verhalten, wurde nicht im Browser getestet.
 - Die Startseite `index.html` hat weiterhin ihren alten separaten Reader. Die neue Abendseite verwendet dagegen das gemeinsame Script; keine zweite Reader-Komponente wurde hinzugefügt.
 - Die Abendchronik bleibt `archiviert – Veröffentlichung ausstehend`, bis PR #12 gemergt und der richtige Render-Deploy plus Inhalts-/Reader-Test nachgewiesen sind.
+
+
+### Finaler Redaktions-Draft-Stand – 18:16 Uhr
+
+- Ate Rea PR #12 ist weiterhin offen und Draft. Aktueller Head: `8d9a3a30a6947841e5faa24e534acbde24c29036`; 16 geänderte Dateien in der aktuellen Patchansicht. Enthalten sind Roh-/Redaktions-/Quellenfassungen und HTML-Seiten für die Mittagschronik, Abendchronik und die Ursprungschronik „Die Himmel des Minus“ sowie der Geschichtenindex und das Redaktionsregister.
+- Für den aktuellen Head lieferte GitHub keine Statuschecks zurück. Nicht als CI-bestanden werten.
+- Die Abendseite enthält den gemeinsamen Reader-Verweis `/vorlesen.js`; statische Integrationsbedingungen sind erfüllt. Laufzeit-, Geräte-Stimmen- und Mobile-Tests bleiben offen.
+- Der gesamte PR bleibt `archiviert – Veröffentlichung ausstehend`, bis ein Review, Merge, der richtige Render-Deploy und ein öffentlicher Inhalts-/Reader-Test nachgewiesen sind.
