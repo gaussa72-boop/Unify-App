@@ -177,3 +177,42 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 - Für den aktuellen Head lieferte GitHub keine Statuschecks zurück. Nicht als CI-bestanden werten.
 - Die Abendseite enthält den gemeinsamen Reader-Verweis `/vorlesen.js`; statische Integrationsbedingungen sind erfüllt. Laufzeit-, Geräte-Stimmen- und Mobile-Tests bleiben offen.
 - Der gesamte PR bleibt `archiviert – Veröffentlichung ausstehend`, bis ein Review, Merge, der richtige Render-Deploy und ein öffentlicher Inhalts-/Reader-Test nachgewiesen sind.
+
+
+## Nacht-Update – 03.12.2026, 00:04 Europe/Berlin
+
+### Erneute Live-Inventur
+
+- Railway-Projekt Gauss Web Platforms: 49 Dienste; Projekt zoological-mercy: 1 Dienst courteous-motivation, Zweck/Repository weiterhin nicht zugeordnet.
+- Railway-Produktionsumgebung meldet keine staged changes. Quantum Shield: Repository gaussa72-boop/Quantum-Shield, Branch main, letzter Deploy 0cba26c9-522c-4a27-8529-02d4285a58a1 = CRASHED. Variablennamen: ADMIN_SETUP_TOKEN, ALLOWED_ORIGINS, RATELIMIT_STORAGE_URI, SECRET_KEY, SESSION_COOKIE_SECURE; DATABASE_URL fehlt. Keine Volumes. Im Railway-Projekt sind aktuell keine Datenbanken vorhanden.
+- IONOS KI: Repository gaussa72-boop/IONOS-KI, Branch main, Deploy d012a9fa-c16a-49ea-99db-5de69e4ad687 = SUCCESS (01.12.2026 23:09:42 UTC). Variablennamen nur DATABASE_URL und SECRET_KEY; Volume /data, 1000 MB. Kein Provider-Key-Name sichtbar; KI-Funktion nicht als funktionsfähig bestätigt.
+- ULTIMA Central: Repository gaussa72-boop/Unify-App, Branch railway-ultima-central, Deploy cf999a9f-d9c5-4c69-8f3d-ac170cf9e6bf = SUCCESS (01.12.2026 09:50:02 UTC). Healthcheck-Pfad /health; keine Variablen für Update-Matrix-Token, LLM-URL oder LLM-Key im Serviceinventar.
+- Ate Rea Vermächtnis: Repository gaussa72-boop/Ate-Rea-Verm-chtnis, Branch main, Deploy 08c90ea3-a36f-4e81-b9a4-34cf32b29a6b = SUCCESS (02.12.2026 18:35:13 UTC). Keine Variablennamen und keine Volumes im Railway-Service.
+- Render Workspace One enthält exakt 59 Service-Einträge. Das ist nur dieser Workspace, nicht die Gesamtzahl über Phenex und Workspace 30. Sichtbare parallele Instanzen u. a. NeuroForge (zwei gleiche URLs), Quantum KI Ultra Pro V2 (mehrere Services), Quantum.AI (Web + Static), Ate Rea (Web + Static/Project Site) und mehrere ULTIMA-Static-Seiten.
+
+### Membership / Shop-Isolation – Main-Branch-Prüfung
+
+- Quantum-Shield/sites.json auf main wurde direkt gelesen. Acht deaktivierte Einträge sind is_active=false, aber weiterhin membership_enabled=true: DropShift, BullRun Apparel, zwei Aktiv-Lyca-Einträge, Sneaker Store, Webshop Parfum und zwei Rothshild-Einträge.
+- Das ist ein Konfigurationswiderspruch. In app.py ist membership_enabled Teil des Site-Modells. Der vollständige Zugriffspfad wurde in diesem Lauf noch nicht bis zu allen Membership-Routen verifiziert. Es wird deshalb nicht behauptet, dass dadurch bereits ein Zugriff möglich ist; es besteht aber klarer Härtungsbedarf.
+- Der bestehende Draft PR #2 (ops-shop-isolation-guard-2026-12-02) ist nicht gemergt. Keine Produktionskonfiguration geändert. Vor Freigabe müssen Zugriffskontrolle, Startup-Synchronisierung und Regressionstests geprüft werden.
+- Parfum bleibt ausschließlich im bestehenden Render-Portfolio. Kein Railway-Parfumdienst, keine Migration und kein neues Deployment.
+
+### Render PostgreSQL – aktuelle Frist
+
+- ultima-membership-core: available, Plan free, Ablauf 2026-12-13T17:42:57.780477Z. Zum Zeitpunkt dieses Laufs noch verfügbar; verbleiben rund 10 Tage und 17 Stunden. Keine Datenbankmigration, kein Backup-Job und kein kostenpflichtiges Upgrade ausgelöst.
+- ultima-central-platform-db: available, Plan basic_1gb.
+- adiphenex-central-platform-db: available, Plan basic_1gb.
+- aurealis-omnia-mining-db: available, Plan basic_1gb.
+
+### Redaktioneller Nacht-Draft
+
+- Ate-Rea-Nachtchronik „Die Stunde, in der die Sterne schwiegen“ wurde auf Branch editorial/nachtchronik-2026-12-03 archiviert.
+- Commit d11eda640cbf1b8914d3fa0f6730bace4bc5000f.
+- Draft PR #15: https://github.com/gaussa72-boop/Ate-Rea-Verm-chtnis/pull/15 — offen, nicht gemergt, nicht deployed; Mergeability wird aktuell als false gemeldet.
+- A4-PDF wurde erstellt. Öffentliche Veröffentlichung bleibt ausstehend; Reader-/Mobile-Laufzeittest nicht durchgeführt.
+
+### Nächste Prioritäten
+
+1. Quantum Shield: fehlende Railway-Postgres-Ressource und DATABASE_URL nur nach freigegebener Architektur-/Kostenentscheidung lösen; Render-DB vor 13.12.2026 sichern.
+2. Shop-Isolation: Draft PR #2 prüfen, alle ausgeschlossenen Slugs und effektiven Zugriffspfade in app.py nachvollziehen; keine Produktionsänderung vor Review.
+3. IONOS-KI und ULTIMA Central: Provider-/Matrix-Konfiguration sicher ergänzen, danach echte Chat-, Login- und Health-Funktionstests durchführen.
