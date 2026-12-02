@@ -137,3 +137,11 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 1. Vor dem 13.12.2026 Backup- und Fortführungsplan für `ultima-membership-core` abstimmen; jede kostenpflichtige Änderung benötigt Freigabe.
 2. Quantum Shield erst nach genehmigter PostgreSQL-Zielentscheidung wieder startfähig machen; Shop-Isolation PR #2 separat reviewen.
 3. Bestehenden Reader in Ate Rea so integrieren, dass `vorlesen.js` den vorhandenen Leseraum erweitert, statt wegen der Altstruktur abzubrechen; danach Desktop-/Mobile- und Stimmen-/Pause-/Stopp-Test durchführen.
+
+
+### Nachtrag – redaktioneller Draft-Stand um 18:06 Uhr
+
+- Ate Rea PR #12 wurde um die Abendchronik `ABEND_2026-12-02_Das_Licht_das_nicht_gerufen_werden_wollte.md` ergänzt.
+- Aktueller PR-Head: `4573123a50759a1b03d3d2925531db94cc208b0d`; PR offen und wieder ausdrücklich als Draft markiert.
+- PR #12 enthält jetzt die Mittags- und Abendchronik. Beide bleiben `archiviert – Veröffentlichung ausstehend`; kein Live-Release.
+- Eigenes A4-PDF der Abendchronik wurde erstellt. Der gemeinsame Reader ist weiterhin auf der geprüften Startseite nicht wirksam integriert.
