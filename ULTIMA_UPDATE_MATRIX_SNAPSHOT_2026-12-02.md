@@ -87,3 +87,53 @@ Zweck/Persona ist eine Portfoliozuordnung aus Projektname und bisheriger Produkt
 - Environment-Werte und Secret-Inhalte wurden nicht ausgelesen, ausgegeben oder verändert. Nur Variablennamen wurden geprüft.
 - Keine Daten gelöscht oder migriert; keine kostenpflichtigen Ressourcen erstellt; kein Parfum-Deployment oder -Umzug auf Railway; keine Produktionsänderung durch diesen Matrix-Snapshot.
 - Letzte Aktualisierung dieser Matrix: 02.12.2026, 11:58 Europe/Berlin. Nächster Schritt: Health-/Funktionsprüfungen priorisieren, Render-Dubletten nach Zweck zuordnen, Quantum Shield DB-Frist und ULTIMA-Matrix-Konfiguration absichern.
+
+
+## 6. Abend-Update – 02.12.2026, 18:04 Europe/Berlin
+
+Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben als damaliger Stand erhalten; die folgenden Werte sind die spätere Verifikation.
+
+### Railway – erneuter Produktionsstatus
+
+- Projekt `Gauss Web Platforms`: 50 Dienste im Produktionsumfeld. `get_status` meldete 49 Dienste mit letztem Deploymentstatus `SUCCESS` und einen Dienst `Quantum Shield` mit `CRASHED`. Keine ausstehenden staged changes oder Deploy-Arbeiten.
+- Projekt `zoological-mercy`: Dienst `courteous-motivation`; in diesem Lauf kein letzter Deploymentstatus zurückgegeben. Zweck und Quellrepository bleiben unbekannt.
+- `ultima-central`: `SUCCESS`, zuletzt deployter Commit `bfa1d126327c4a803eaaa8b2f478bdf47e3badfa`, Branch `railway-ultima-central`.
+- `IONOS KI`: `SUCCESS`, Commit `61a84cb6595c29ddeb9057f4516eee4b3f6779b2`, Branch `main`.
+- `Aurealis Omnia`: `SUCCESS`, Commit `16504011fc1107e0155e410d4ada6238397d01b9`, Branch `main`, Volume `/data` mit 1000 MB.
+- `Ate Rea Characterverse`: `SUCCESS`, Commit `4b6307e3995d25a79d03be5ab3b9294d5a09b5b3`, Branch `main`.
+- `Ate Rea Vermächtnis`: `SUCCESS`, Commit `8350d3c096bf27f7d17af7809c84c502c34ed9c3`, Branch `main`.
+- `Quantum Shield`: weiterhin `CRASHED`, Commit `f52df0795da6fb28cefc5c33eb96a689f5a4cfda`. Service-eigene Variablennamen enthalten kein `DATABASE_URL`; keine Volumes. Nicht neu gestartet oder mit einer Ersatzdatenbank verbunden.
+
+### Render – Health-, Deployment- und Datenbanknachweise
+
+- `ultima-membership-api`: letzter Render-Deploy `live`, Commit `f52df0795da6fb28cefc5c33eb96a689f5a4cfda`. Render-Logs zeigen wiederholte `GET /health`-Antworten mit HTTP 200 zwischen 17:03:15 und 17:04:55 UTC am 02.12.2026. Das belegt den Health-Endpunkt, nicht Login, Registrierung oder Datenbank-Schreibtests.
+- `IONOS-KI`: letzter Render-Deploy `live`, Commit `61a84cb6595c29ddeb9057f4516eee4b3f6779b2`.
+- `Ate-Rea-Vermächtnis`: letzter Render-Deploy `live`, Commit `8350d3c096bf27f7d17af7809c84c502c34ed9c3`.
+- Render-Postgres-Inventar in Workspace One: `ultima-membership-core` ist `available`, Plan `free`, `expiresAt=2026-12-13T17:42:57.780477Z`. Die Datenbank ist noch nicht abgelaufen. `adiphenex-central-platform-db`, `ultima-central-platform-db` und `aurealis-omnia-mining-db` sind ebenfalls `available`, Plan jeweils `basic_1gb`. Keine Datenbank wurde erstellt, migriert, skaliert oder gelöscht.
+- Die öffentliche URL-Abfrage über das verfügbare Web-Frontend war für die geprüften /health-URLs nicht zugänglich. Wo Health bestätigt wird, stützt sich die Aussage daher auf Render-Service-/Logdaten.
+
+### Reader-Prüfung – Ate Rea Vermächtnis
+
+- In `index.html` existiert ein älterer Leseraum mit `#readerText`, `#play`, `#stop` und Download-Funktion.
+- `script.js` bindet diesen Leseraum an eine einzelne ausgewählte deutsche Systemstimme; sichtbare Pause- und getrennte Männer-/Frauen-Auswahl fehlen in dieser alten Komponente.
+- `vorlesen.js` enthält bereits die gemeinsame warme Vorlesekomponente mit getrennten Frauen-/Männerstimmen, Vorlesen, Pause und Stopp. Sie wird in der geprüften `index.html` aber nicht eingebunden. Außerdem beendet ihr aktueller Schutz-Guard die Initialisierung, wenn die alte `#readerText`-/`.reader-controls`-Struktur vorhanden ist.
+- Konsequenz: Die gewünschte gemeinsame Reader-Funktion ist im Repository vorhanden, aber auf dieser Startseite nicht wirksam integriert. Keine zweite Komponente hinzugefügt; Integration benötigt eine gezielte, getestete Überarbeitung der bestehenden Leseraum-Logik.
+
+### Offene Pull Requests und Veröffentlichung
+
+- Quantum Shield PR #2: offen, Draft, nicht gemergt; Head `bd381a4e1e37f1561836645abb67b3008c51bad0`. GitHub lieferte für diesen Head keine Statuschecks zurück.
+- ULTIMA Matrix PR #16: offen, Draft, nicht gemergt; Head `e2bf2288644dde099766fee0334e26b6383d48a0`. Keine Statuschecks zurückgegeben.
+- Ate Rea PR #12: offen, Draft, nicht gemergt; Head zum Zeitpunkt der Abfrage `15e85a1f232e8529e3b59595a5ad31a71ef72d73`. Keine Statuschecks zurückgegeben.
+- Die Mittagschronik bleibt daher `archiviert – Veröffentlichung ausstehend`. Kein öffentlicher Reader-/Blog-Release aus PR #12 behauptet.
+
+### Shop-Ausnahme
+
+- `Webshop Parfum` ist im Render-Workspace `Phenex` unter `https://webshop-parfum-90dl.onrender.com` registriert.
+- In den 50 Railway-Diensten des Projekts `Gauss Web Platforms` wurde kein Parfum-Dienst gefunden.
+- Keine Parfum-Migration oder neues Railway-Deployment vorgenommen.
+
+### Nächste Schritte
+
+1. Vor dem 13.12.2026 Backup- und Fortführungsplan für `ultima-membership-core` abstimmen; jede kostenpflichtige Änderung benötigt Freigabe.
+2. Quantum Shield erst nach genehmigter PostgreSQL-Zielentscheidung wieder startfähig machen; Shop-Isolation PR #2 separat reviewen.
+3. Bestehenden Reader in Ate Rea so integrieren, dass `vorlesen.js` den vorhandenen Leseraum erweitert, statt wegen der Altstruktur abzubrechen; danach Desktop-/Mobile- und Stimmen-/Pause-/Stopp-Test durchführen.
