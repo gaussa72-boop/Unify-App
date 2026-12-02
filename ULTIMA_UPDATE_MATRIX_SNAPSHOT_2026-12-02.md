@@ -152,3 +152,11 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 - Render-Service `Ate-Rea-Vermächtnis` hat einen neuen Main-Branch-Deploy für Commit `0b01fff6b3d5b35f872017820e43507a51e51818` begonnen (Deploy-ID `dep-dc851ufb9u1s73fq8avg`). Die Build-Logs melden `Build successful`; anschließend wechselte der Deploy auf `update_in_progress`. Beim letzten Poll war er noch nicht `live`.
 - Dieser Commit stammt aus dem Main-Branch und ist nicht der Draft-PR #12. Keine Zuordnung zu den hier archivierten Mittags-/Abendchroniken vornehmen.
 - Der Deploy wird nicht erneut ausgelöst. Nächster Schritt: Status weiter beobachten und erst nach `live` plus passendem Health-/Funktionsnachweis als veröffentlicht markieren.
+
+
+### Deployment-Abschluss – Ate Rea Vermächtnis, 18:12 Uhr
+
+- Der separate Main-Branch-Deploy `0b01fff6b3d5b35f872017820e43507a51e51818` wurde inzwischen `live` (Render-Deploy-ID `dep-dc851ufb9u1s73fq8avg`). Die Build-Logs melden `Build successful`; Render-Request-Logs zeigen anschließend `GET /` mit HTTP 200 um 17:11:02 UTC.
+- Dieser Live-Commit gehört nicht zum Draft-PR #12 und enthält laut Commitnachricht die Ursprungschronik „Die Himmel des Minus“. Er ist nicht mit der hier erstellten Abendchronik gleichzusetzen.
+- Erneute Quellprüfung auf `main`: `index.html` zeigt weiterhin den alten Leseraum mit Play/Stop/Download. `vorlesen.js` enthält die warme Männer-/Frauenstimmen-, Pause- und Stopp-Logik, wird von der geprüften `index.html` aber nicht eingebunden; der Guard in `vorlesen.js` würde bei der vorhandenen Altstruktur weiterhin abbrechen. Die behauptete Reader-Einbindung ist damit nicht bestätigt.
+- PR #12 bleibt offen und Draft; seine Mittags- und Abendchronik sind weiterhin `archiviert – Veröffentlichung ausstehend`.
