@@ -160,3 +160,12 @@ Dieser Abschnitt ergänzt den Snapshot von 11:58 Uhr. Frühere Zeilen bleiben al
 - Dieser Live-Commit gehört nicht zum Draft-PR #12 und enthält laut Commitnachricht die Ursprungschronik „Die Himmel des Minus“. Er ist nicht mit der hier erstellten Abendchronik gleichzusetzen.
 - Erneute Quellprüfung auf `main`: `index.html` zeigt weiterhin den alten Leseraum mit Play/Stop/Download. `vorlesen.js` enthält die warme Männer-/Frauenstimmen-, Pause- und Stopp-Logik, wird von der geprüften `index.html` aber nicht eingebunden; der Guard in `vorlesen.js` würde bei der vorhandenen Altstruktur weiterhin abbrechen. Die behauptete Reader-Einbindung ist damit nicht bestätigt.
 - PR #12 bleibt offen und Draft; seine Mittags- und Abendchronik sind weiterhin `archiviert – Veröffentlichung ausstehend`.
+
+
+### Reader- und PR-Korrektur – 18:14 Uhr
+
+- Der aktuelle Ate Rea PR #12 ist offen und Draft, Head `c2a1e26b437fe84e3566ed9e89f92c0633bdbd15`, 12 geänderte Dateien. GitHub lieferte für diesen Head keine Statuschecks zurück.
+- Die neue Abendseite `geschichten/2026-12-02-das-licht-das-nicht-gerufen-werden-wollte.html` existiert im PR-Branch, enthält genau einen Verweis auf `/vorlesen.js`, ein `<main>`-Element und `<article class="post-content">`. Die Guard-Bedingungen des vorhandenen Readers sind statisch erfüllt.
+- Das gemeinsame Script enthält getrennte warme Frauen-/Männerstimmen, Vorlesen, Pause und Stopp. Ob passende deutsche Stimmen auf dem Endgerät verfügbar sind, sowie tatsächliches Vorlesen und Mobile-Verhalten, wurde nicht im Browser getestet.
+- Die Startseite `index.html` hat weiterhin ihren alten separaten Reader. Die neue Abendseite verwendet dagegen das gemeinsame Script; keine zweite Reader-Komponente wurde hinzugefügt.
+- Die Abendchronik bleibt `archiviert – Veröffentlichung ausstehend`, bis PR #12 gemergt und der richtige Render-Deploy plus Inhalts-/Reader-Test nachgewiesen sind.
