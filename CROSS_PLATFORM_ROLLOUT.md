@@ -139,3 +139,10 @@ Additional confirmed browser frontends receiving PWA manifests and install / ULT
 - gaussa72-boop/Aurealis-Shopping-AI (public/index.html; manifest in public/)
 
 Total source-level PWA button/manifest integrations in this pass: 26 repositories. Two further repositories (Unify-App and rothshild-order) already had PWA infrastructure and install controls before this pass. This does not imply all 45 repositories are websites: API-only, backend-only, libraries and game-engine repositories need their real frontend identified first.
+
+
+## Newly discovered repository — 2026-12-05
+
+- [gaussa72-boop/Mission-Archiv](https://github.com/gaussa72-boop/Mission-Archiv) — newly discovered 2026-12-05. README confirms a Python web application with a responsive journal/chat interface, SQLite draft storage, `/health` endpoint and `gunicorn app:app` start command. Classify as a full-stack web application candidate; PWA/browser packaging can be evaluated after inspecting its actual frontend and deployment. README explicitly says there are no user accounts, roles or publication workflow yet. SQLite requires a persistent volume; verify storage before production use. Keep it as a distinct editorial archive; do not merge private content or credentials into shared AI services. No native build, signed artifact, production health test or successful deploy is claimed by this matrix entry.
+
+Render account-link audit on 2026-12-05: the three connected Render account links all resolve to the same workspace ID (Workspace One). Do not count them as three separate workspaces in operational reports.
