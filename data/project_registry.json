@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-09",
   "purpose": "Current Render web and static service inventory across the three connected workspaces; grouped by repository for deduplicated ULTIMA Central links.",
   "render": {
     "distinct_workspaces": [
