@@ -107,6 +107,18 @@ def ai_studios_home():
 def cosmican_home():
     return send_from_directory(ROOT / "cosmican", "index.html")
 
+@app.get("/cosmican/journal")
+def cosmican_journal_redirect():
+    return redirect("/cosmican/journal/", code=308)
+
+@app.get("/cosmican/journal/")
+def cosmican_journal_home():
+    return send_from_directory(ROOT / "cosmican" / "journal", "index.html")
+
+@app.get("/cosmican/journal/<path:filename>")
+def cosmican_journal_assets(filename):
+    return send_from_directory(ROOT / "cosmican" / "journal", filename)
+
 @app.get("/cosmican/<path:filename>")
 def cosmican_assets(filename):
     return send_from_directory(ROOT / "cosmican", filename)
