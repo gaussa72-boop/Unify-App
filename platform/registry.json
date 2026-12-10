@@ -290,6 +290,37 @@
         ],
         "commercial_autokrypt_source_included": false
       }
+    },
+    {
+      "id": "ursonnensingularitaet",
+      "name": "Ursonnensingularität",
+      "url": "https://ursonnensingularitaet.onrender.com",
+      "trial_enabled": false,
+      "premium_required_after_trial": false,
+      "dedicated_database_required": true,
+      "admin_console_required": true,
+      "dedicated_support_bot_required": false,
+      "bot_username": null,
+      "rollout_status": "registered_only_pending_identity_database_and_audit",
+      "integration_profile": {
+        "module": "branching-story-game",
+        "features": [
+          "six-branch-endings",
+          "separate-chronicle-archive",
+          "local-save-and-json-export",
+          "ultima-admin-navigation"
+        ],
+        "connected_targets": [
+          "ultima-central",
+          "ultima-data-central",
+          "aurealis-network",
+          "quantum-shield"
+        ],
+        "identity": "not_connected",
+        "shared_chronicle_storage": "not_connected",
+        "security_review": "pending",
+        "notes": "Registry entry only; do not treat as SSO, shared database, or active membership enforcement until separately verified."
+      }
     }
   ],
   "excluded_apps": [
