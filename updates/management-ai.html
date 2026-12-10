@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d18"><title>ULTIMA · VerwaltungsKI-Zentrale</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#121d30;--line:#2a3b55;--gold:#e4c477;--cyan:#65dce0;--muted:#9caac0;--text:#edf2f7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#253b65,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,sans-serif}
+header{padding:18px clamp(16px,4vw,48px);border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#090d18dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+a{color:var(--cyan);text-decoration:none}.wrap{max-width:1280px;margin:auto;padding:28px clamp(16px,4vw,48px) 70px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan)}h1{font-size:clamp(34px,6vw,58px);line-height:1.04;color:var(--gold);margin:8px 0}h2{font-size:19px;margin:0 0 12px}.lead,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin:20px 0}
+.card{background:linear-gradient(145deg,#14223a,#101827);border:1px solid var(--line);border-radius:15px;padding:18px}
+.card h3{margin:4px 0 8px;color:var(--gold);font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}
+.pill{display:inline-block;border:1px solid #52647e;border-radius:20px;padding:3px 8px;font-size:10px;color:#c5d5e8;margin:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.btn{display:inline-block;padding:9px 12px;border:1px solid #52647e;border-radius:9px;color:var(--text);font-size:12px}.btn.primary{background:var(--gold);color:#101827;border-color:var(--gold);font-weight:700}
+.panel{background:#101827;border:1px solid var(--line);border-radius:15px;padding:20px;margin:15px 0}
+.status{font-size:12px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c59b4b;margin-right:7px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px;border-bottom:1px solid #ffffff18;vertical-align:top}th{color:var(--cyan)}
+.notice{border-left:3px solid var(--gold);padding:12px 14px;background:#282419;border-radius:7px;color:#e8dcbf;font-size:13px}
+@media(max-width:650px){table{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head><body>
+<header><b>ULTIMA · MANAGEMENT INTELLIGENCE</b><nav><a href="/">Central</a>　<a href="/admin/">Admin Center</a>　<a href="/update-matrix/">Update Matrix</a>　<a href="/updates/">Updates</a>　<a href="https://ultima-data-central.onrender.com/">Data Central ↗</a></nav></header>
+<main class="wrap">
+<div class="eyebrow">CENTRAL CONTROL · EIGENSTÄNDIGE VERWALTUNGSAGENTEN</div>
+<h1>VerwaltungsKI-Zentrale</h1>
+<p class="lead">Ein gemeinsamer Einstieg für eigenständige Verwaltungs-KIs. Jede Instanz erhält einen abgegrenzten Aufgabenbereich, eigene Verwaltungswerkzeuge, einen Berichtskanal und ein nachvollziehbares Änderungsprotokoll.</p>
+<div class="notice"><b>Kontrollprinzip:</b> Die Agenten dürfen Bestände prüfen, Statusberichte erstellen und Änderungsvorschläge vorbereiten. Veröffentlichungen, Deployments, Löschungen, Konten-/Rechteänderungen und finanzielle Aktionen bleiben bis zur ausdrücklichen Freigabe gesperrt. Bestehende KI-Persönlichkeiten und Projektausnahmen bleiben erhalten.</div>
+
+<section class="grid">
+<article class="card"><span class="pill">ZENTRAL</span><h3>ULTIMA VerwaltungsKI</h3><p>Projektregister, Verwaltungsapps, Aufgabenverteilung, Zuständigkeiten, Berechtigungsübersicht und zentrale Lageberichte.</p><div class="actions"><a class="btn primary" href="/admin/">Admin Center</a><a class="btn" href="/workspace/">Projektportal</a></div></article>
+<article class="card"><span class="pill">KI-KOORDINATION</span><h3>AUREALIS VerwaltungsKI</h3><p>Koordiniert die KI-Systeme, bewahrt individuelle Personas und Kontexte und meldet Integrations- oder Kompatibilitätsprobleme.</p><div class="actions"><a class="btn" href="/ultima-ai/">ULTIMA AI</a><a class="btn" href="/ai-studios/">AI Studios</a></div></article>
+<article class="card"><span class="pill">UPDATES & QUALITÄT</span><h3>Update-Matrix VerwaltungsKI</h3><p>Inventarisierung, Kompatibilitätsprüfung, Versionsvergleich, Vorschläge, Tests, Freigabe und dokumentierter Rollout.</p><div class="actions"><a class="btn primary" href="/update-matrix/">Update Matrix öffnen</a><a class="btn" href="/updates/">Release-Berichte</a></div></article>
+<article class="card"><span class="pill">SICHERHEIT</span><h3>QuantumShield VerwaltungsKI</h3><p>Prüft Sicherheitsstatus, Konfigurationslücken, Berechtigungsgrenzen, Audit-Ereignisse und offene Risiken.</p><div class="actions"><a class="btn" href="https://github.com/gaussa72-boop/Quantum-Shield">QuantumShield Repository ↗</a></div></article>
+<article class="card"><span class="pill">BETRIEB</span><h3>SUPERMAX Operations-KI</h3><p>Überwacht Betriebszustände, Healthchecks, Deployments, Fehlerberichte und offene Wartungsaufgaben.</p><div class="actions"><a class="btn" href="/supermax/">Control Tower öffnen</a><a class="btn" href="https://ultima-data-central.onrender.com/cloud">Cloud-Inventar ↗</a></div></article>
+<article class="card"><span class="pill">DATEN & BERICHTE</span><h3>Data-Central VerwaltungsKI</h3><p>Fasst freigegebene Kennzahlen, Systemmeldungen und Berichte zusammen. Keine Passwörter, Tokens oder privaten Nachrichteninhalte.</p><div class="actions"><a class="btn" href="https://ultima-data-central.onrender.com/">Data Central öffnen ↗</a></div></article>
+</section>
+
+<section class="panel"><h2>Berichtszentrale · Tagesrhythmus</h2><p class="muted">Die vier Berichtskanäle sind als feste Eingangsbereiche vorgesehen. Die bestehende Geschichten-/Missionsroutine kann hier thematisch zugeordnet werden. Die direkte automatische Übertragung in dieses Portal ist noch nicht bestätigt und benötigt einen sicheren Berichts-Endpunkt.</p>
+<table><thead><tr><th>Zeitfenster</th><th>Berichtstyp</th><th>Inhalt / Einlesebereich</th><th>Integrationsstatus</th></tr></thead><tbody>
+<tr><td><b>Morgens</b></td><td>Start- & Geschichtenbericht</td><td>Nachtverlauf, neue Geschichte, Tagesziele, Prioritäten und wichtige Meldungen.</td><td><span class="dot"></span>Quelle noch anzubinden</td></tr>
+<tr><td><b>Mittags</b></td><td>Zwischenbericht</td><td>Fortschritt, neue Kapitel/Beiträge, offene Aufgaben, System- und Projektmeldungen.</td><td><span class="dot"></span>Quelle noch anzubinden</td></tr>
+<tr><td><b>Abends</b></td><td>Tagesabschluss</td><td>Geschichtenfortsetzung, erledigte Aufgaben, Ergebnisse, Änderungen und nächste Schritte.</td><td><span class="dot"></span>Quelle noch anzubinden</td></tr>
+<tr><td><b>Nachts</b></td><td>Chronik- & Lagebericht</td><td>Archivierte Rohfassungen, redigierte Fassungen, Missionschronik und nächtliche Systemzusammenfassung.</td><td><span class="dot"></span>Quelle noch anzubinden</td></tr>
+</tbody></table>
+<div class="actions"><a class="btn primary" href="/updates/">Vorhandene Update-Berichte lesen</a><a class="btn" href="https://github.com/gaussa72-boop/Mission-Archiv">Mission-Archiv ↗</a></div>
+</section>
+
+<section class="panel"><h2>Aktueller technischer Status</h2><div id="matrix-status" class="status">Status der Update-Matrix wird geladen …</div><div class="actions"><a class="btn" href="/api/update-matrix/public-info">Öffentliche Matrix-Informationen ↗</a><a class="btn" href="/api/update-matrix/status">Matrix-Status ↗</a></div></section>
+
+<section class="panel"><h2>Verwaltungsfunktionen je Instanz</h2><div class="grid">
+<article class="card"><h3>Inventar & Status</h3><p>Eigene Projekte, Dienste, Repositories, Versionen, Umgebungen und bestätigte Live-URLs erfassen.</p></article>
+<article class="card"><h3>Updates & Wartung</h3><p>Änderungen analysieren, Risiken bewerten, Testpläne erstellen und Vorschläge zur Freigabe vorlegen.</p></article>
+<article class="card"><h3>Berichte & Chronik</h3><p>Automatische Tagesberichte, Geschichten-Berichte, Ereignisprotokolle und offene Aufgaben chronologisch einlesen.</p></article>
+<article class="card"><h3>Koordination & Übergabe</h3><p>Aufgaben an zuständige Agenten übergeben, Rückmeldungen sammeln und Ergebnisse zentral zusammenführen.</p></article>
+</div></section>
+<p class="muted">Wichtig: Diese Seite ist der zentrale Einstieg und Funktionskatalog. Nicht bestätigte API-Verbindungen, Zeitpläne oder Datenquellen werden ausdrücklich als offen markiert. Es werden keine neuen Geheimnisse im Frontend gespeichert.</p>
+</main>
+<script>
+(async()=>{const el=document.getElementById('matrix-status');try{const r=await fetch('/api/update-matrix/public-info',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();el.textContent='Update Matrix erreichbar · '+d.agent_count+' registrierte Agenten · Modus: '+d.mode+' · Modell-API: '+(d.llm_configured?'konfiguriert':'noch nicht konfiguriert')+'. Freigabe vor jeder Änderung: '+(d.approval_required?'aktiv':'nicht bestätigt')+'.'}catch(e){el.textContent='Status derzeit nicht abrufbar. Die Anzeige behauptet keinen Live- oder KI-Betrieb.'}})();
+</script></body></html>
