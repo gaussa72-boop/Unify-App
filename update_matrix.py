@@ -30,6 +30,40 @@ def _db():
     conn.commit()
     return conn
 
+
+def _archive_update_proposal(proposal_id, agent_id, target, result):
+    archive_url = os.getenv("ULTIMA_DATA_API_URL", "").rstrip("/")
+    archive_token = os.getenv("ULTIMA_INGEST_TOKEN", "")
+    if not archive_url or not archive_token:
+        return False
+    payload = {
+        "source_system": "ultima-update-matrix",
+        "source_id": proposal_id,
+        "site_slug": "ultima-central-portal",
+        "content_type": "update",
+        "title": result["title"],
+        "body": (
+            "Zusammenfassung:\\n" + result["summary"] +
+            "\\n\\nÄnderungsvorschlag:\\n" + result["patch"] +
+            "\\n\\nTests:\\n" + result["tests"] +
+            "\\n\\nRisiko:\\n" + result["risk"]
+        ),
+        "summary": result["summary"],
+        "tags": ["Update Matrix", agent_id, target],
+        "metadata": {"agent_id": agent_id, "target": target, "risk": result["risk"], "status": "pending_review"}
+    }
+    try:
+        req = urllib.request.Request(
+            archive_url + "/api/content",
+            data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+            headers={"Content-Type": "application/json", "X-ULTIMA-INGEST-TOKEN": archive_token},
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=8) as response:
+            return response.status in (200, 201)
+    except Exception:
+        return False
+
 def _authorized():
     expected = os.getenv("ULTIMA_UPDATE_MATRIX_TOKEN", "").strip()
     supplied = request.headers.get("Authorization", "")
@@ -138,8 +172,9 @@ def generate_proposal():
         conn.commit()
     finally:
         conn.close()
+    archived = _archive_update_proposal(proposal_id, agent_id, agent["target"], result)
     return jsonify(id=proposal_id,agent_id=agent_id,target=agent["target"],status="pending_review",
-                   proposal=result,requires_human_review=True), 201
+                   proposal=result,requires_human_review=True,central_archive_synced=archived), 201
 
 @bp.get("/api/update-matrix/proposals")
 def list_proposals():
