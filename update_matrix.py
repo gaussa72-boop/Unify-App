@@ -72,7 +72,7 @@ def _authorized():
 
 @bp.before_request
 def protect_matrix_api():
-    if request.path.startswith("/api/update-matrix/") and request.path != "/api/update-matrix/public-info" and not _authorized():
+    if request.method != "OPTIONS" and request.path.startswith("/api/update-matrix/") and request.path != "/api/update-matrix/public-info" and not _authorized():
         return jsonify(error="update_matrix_auth_required"), 401
 
 @bp.get("/api/update-matrix/public-info")
