@@ -170,6 +170,12 @@ def inject_network_launcher(response):
                 response.set_data(body)
         except Exception:
             pass
+    origin = request.headers.get("Origin", "")
+    if request.path.startswith("/api/update-matrix/") and origin == "https://ultima-central-45ne.onrender.com":
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+        response.headers["Vary"] = "Origin"
     return response
 
 
