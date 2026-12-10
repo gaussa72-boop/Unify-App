@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-23T18:50:15.148Z",
+  "updatedAt": "2026-12-10T17:20:00.000Z",
   "renderServices": [
     {
       "name": "ate-rea-exchange",
@@ -460,6 +460,16 @@
       "region": "",
       "status": "registered",
       "dashboardUrl": "https://dashboard.render.com/static/srv-d6cbsj3h46gs73e5grk0"
+    },
+    {
+      "name": "ursonnensingularitaet",
+      "url": "https://ursonnensingularitaet.onrender.com",
+      "repository": "gaussa72-boop/Unify-App",
+      "branch": "feature/ultima-sun-singularity",
+      "type": "static_site",
+      "region": "",
+      "status": "registered",
+      "dashboardUrl": "https://dashboard.render.com/static/srv-dcddrjl9el5s73ehpkl0"
     }
   ],
   "repositories": [
