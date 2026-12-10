@@ -145,7 +145,7 @@ document.getElementById('premium-submit').addEventListener('click',async()=>{
 });
 </script>
 {% endif %}
-</main></html>
+</main><script src="https://ultima-agent-intelligence.onrender.com/ultima-site-shell.js" defer></script></html>
 """
 
 @app.after_request
