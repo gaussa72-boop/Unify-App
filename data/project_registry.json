@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09",
-  "purpose": "Current Render web and static service inventory across the three connected workspaces; grouped by repository for deduplicated ULTIMA Central links.",
+  "generated_at": "2026-12-10",
+  "purpose": "Current Render web and static service inventory across connected workspaces; includes the Ursonnensingularität game and central links.",
   "render": {
     "distinct_workspaces": [
       {
@@ -9,7 +9,7 @@
         "account_labels": [
           "Primary"
         ],
-        "service_count": 59,
+        "service_count": 60,
         "projects": [
           {
             "id": "srv-dc710c7lot8c73cds1g0",
@@ -489,6 +489,14 @@
             "url": "https://quantumai-chat.onrender.com",
             "repository": "gaussa72-boop/Quantum.AI.",
             "branch": "main",
+            "type": "static_site"
+          },
+          {
+            "id": "srv-dcddrjl9el5s73ehpkl0",
+            "name": "ursonnensingularitaet",
+            "url": "https://ursonnensingularitaet.onrender.com",
+            "repository": "gaussa72-boop/Unify-App",
+            "branch": "feature/ultima-sun-singularity",
             "type": "static_site"
           }
         ]
