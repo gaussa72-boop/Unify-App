@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "id": "ursonnensingularitaet",
+    "name": "Ursonnensingularität",
+    "renderUrl": "https://ursonnensingularitaet.onrender.com",
+    "repository": "gaussa72-boop/Unify-App",
+    "branch": "feature/ultima-sun-singularity",
+    "renderServiceId": "srv-dcddrjl9el5s73ehpkl0"
+  },
+  "centralLinks": {
+    "ultimaCentral": "https://ultima-central-bt56.onrender.com",
+    "ultimaAdmin": "https://ultima-central-bt56.onrender.com/admin/",
+    "ultimaDataCentral": "https://ultima-data-central.onrender.com",
+    "ultimaUnify": "https://ultima-unify-45ne.onrender.com",
+    "aurealisNetwork": "https://aurealis-network.onrender.com",
+    "quantumShield": "https://aurealis-cyber-shield.onrender.com",
+    "membershipPortal": "https://ultima-membership-api.onrender.com/portal"
+  },
+  "integration": {
+    "status": "registry_and_navigation_connected",
+    "identity": "pending",
+    "sharedChronicleDatabase": "pending",
+    "serverSideEntitlements": "pending",
+    "auditLogging": "pending",
+    "aurealisAgentApi": "pending",
+    "quantumShieldPolicyEnforcement": "pending"
+  },
+  "dataPolicy": {
+    "chronicleStorage": "browser-local-only",
+    "crossProjectDataSharing": false,
+    "privateUserDataExport": false,
+    "apiSecretsInRepository": false
+  },
+  "exclusions": [
+    "Rothshild",
+    "Lyca",
+    "Lyca Parfum",
+    "BullRun Apparel",
+    "Sneaker"
+  ],
+  "notes": [
+    "This manifest documents verified links and pending integration points; it is not an active SSO or data-sharing credential.",
+    "Do not send game decisions or chronicle contents to central services until an authenticated API and user consent are implemented."
+  ]
+}
